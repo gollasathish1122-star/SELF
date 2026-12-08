@@ -13,22 +13,22 @@
   var DEFAULT_MEMORIES = {
     script: [
       {
-        image: "",
+        image: "media/script-0.jpg",
         caption: "Golden hours & endless smiles",
         wish: "“May your year shimmer softer and brighter than candlelight.”"
       },
       {
-        image: "",
+        image: "media/script-1.jpg",
         caption: "Laughter that stays forever",
         wish: "“Wishing you spontaneous adventures and cozy late nights.”"
       },
       {
-        image: "",
+        image: "media/script-2.jpg",
         caption: "Moments worth framing twice",
         wish: "“May every silent wish you make tonight bloom into reality.”"
       },
       {
-        image: "",
+        image: "media/script-3.jpg",
         caption: "To many more chapters",
         wish: "“Always surrounded by warmth, music, and people who adore you.”"
       }
@@ -64,47 +64,47 @@
     ],
     letters: [
       {
-        image: "",
+        image: "media/letters-0.jpg",
         caption: "The warmth of family together",
         wish: ""
       },
       {
-        image: "",
+        image: "media/letters-1.jpg",
         caption: "Our proudest moments",
         wish: ""
       },
       {
-        image: "",
+        image: "media/letters-2.jpg",
         caption: "Together is our favorite place",
         wish: ""
       },
       {
-        image: "",
+        image: "media/letters-3.jpg",
         caption: "Generations of love",
         wish: ""
       },
       {
-        image: "",
+        image: "media/letters-4.jpg",
         caption: "Festivals, meals & memories",
         wish: ""
       },
       {
-        image: "",
+        image: "media/letters-5.jpg",
         caption: "Smiles passed down",
         wish: ""
       },
       {
-        image: "",
+        image: "media/letters-6.jpg",
         caption: "Always family, always home",
         wish: ""
       },
       {
-        image: "",
+        image: "media/letters-7.jpg",
         caption: "Forever blessed with you",
         wish: ""
       },
       {
-        image: "",
+        image: "media/letters-8.jpg",
         caption: "Our greatest blessing",
         wish: ""
       }
@@ -140,7 +140,17 @@
         { image: "media/book-page3-3.mp4", caption: "Page 03 Clip 03", mediaType: "video", clipDuration: 4.2, silent: true },
         { image: "media/book-page3-4.mp4", caption: "Page 03 Clip 04", mediaType: "video", clipDuration: 2.2, silent: true },
         { image: "media/book-page4-1.mp4", caption: "Page 04 Clip 01", mediaType: "video", clipDuration: 11.3, silent: true },
-        { image: "media/book-page4-2.mp4", caption: "Page 04 Clip 02", mediaType: "video", clipDuration: 3.7, silent: true }
+        { image: "media/book-page4-2.mp4", caption: "Page 04 Clip 02", mediaType: "video", clipDuration: 3.7, silent: true },
+        { image: "media/storybook-8-1796730872514.mp4", caption: "Page 04 Clip 03", mediaType: "video", clipDuration: 4.8, silent: true },
+        { image: "media/storybook-9-1796730879028.mp4", caption: "Page 04 Clip 04", mediaType: "video", clipDuration: 6.1, silent: true },
+        { image: "media/storybook-10.jpg", caption: "Photo 11", mediaType: "image" },
+        { image: "media/storybook-11.jpg", caption: "Photo 12", mediaType: "image" },
+        { image: "media/storybook-12.jpg", caption: "Photo 13", mediaType: "image" },
+        { image: "media/storybook-13-1796732249273.mp4", caption: "Page 05 Clip 04", mediaType: "video", clipDuration: 5.2, silent: true },
+        { image: "media/storybook-14.jpg", caption: "Photo 15", mediaType: "image" },
+        { image: "media/storybook-15-1796731625546.mp4", caption: "Page 06 Clip 02", mediaType: "video", clipDuration: 3.7, silent: true },
+        { image: "media/storybook-16-1796731711592.mp4", caption: "Page 06 Clip 03", mediaType: "video", clipDuration: 8.4, silent: true },
+        { image: "media/storybook-17.jpg", caption: "Photo 18", mediaType: "image" }
       ];
       var bookSlots = [];
       for (var bi = 1; bi <= 18; bi++) {
@@ -774,7 +784,11 @@
   }
 
   function uploadMediaFileToServer(file, slotKey, callback) {
-    var ext = getFileExtension(file.name, ".mp4");
+    var fallbackExt = file && file.type && file.type.indexOf("image/") === 0 ? ".jpg" : ".mp4";
+    var ext = getFileExtension(file.name, fallbackExt);
+    if (fallbackExt === ".jpg" && [".jpg", ".jpeg", ".png", ".webp"].indexOf(ext) === -1) {
+      ext = ".jpg";
+    }
     fetch("/api/upload-media", {
       method: "POST",
       headers: {
@@ -898,12 +912,25 @@
       return;
     }
 
-    compressImageFile(file, function (dataUrl) {
-      assignMediaToSlot(
-        slotKey,
-        { image: dataUrl, mediaType: "image", clipStart: 0, clipDuration: 120 },
-        onComplete
-      );
+    uploadMediaFileToServer(file, slotKey, function (mediaUrl, savedOnServer) {
+      if (savedOnServer) {
+        assignMediaToSlot(
+          slotKey,
+          { image: mediaUrl, mediaType: "image", clipStart: 0, clipDuration: 120 },
+          onComplete
+        );
+        return;
+      }
+      if (mediaUrl && mediaUrl.indexOf("blob:") === 0) {
+        URL.revokeObjectURL(mediaUrl);
+      }
+      compressImageFile(file, function (dataUrl) {
+        assignMediaToSlot(
+          slotKey,
+          { image: dataUrl, mediaType: "image", clipStart: 0, clipDuration: 120 },
+          onComplete
+        );
+      });
     });
   }
 
