@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en" data-stage="prepare" data-font="editorial">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAPPY BIRTHDAY NISHALLUUUU — Wishwell</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23fbf6ec'/%3E%3Cpath d='M16 4c0 0 6 6.4 6 11.2 0 3.5-2.7 6.3-6 6.3s-6-2.8-6-6.3C10 10.4 16 4 16 4z' fill='%23c85c37'/%3E%3Crect x='13.6' y='22.5' width='4.8' height='6.5' rx='1.5' fill='%23d99b38'/%3E%3C/svg%3E" />
+  <meta name="description" content="HAPPY BIRTHDAY NISHALLUUUU — Scroll through Script wishes, Golden Reel, Starlight Letters, Modern collage, and our Storybook finale." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Backdrop & Starfield -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-glow"></div>
+    <div class="ambient-stars" id="ambientStars"></div>
+  </div>
+
+  <!-- Full-Viewport Confetti & Stardust Canvas -->
+  <canvas id="celebrationCanvas" class="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- Fixed Top Utility Header -->
+  <header class="topbar">
+    <a href="#slideWelcome" class="brand" id="brandReset" aria-label="Wishwell home">
+      <span class="brand-flame" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+          <path d="M12 2C12 2 16.5 6.8 16.5 10.7C16.5 13.4 14.5 15.5 12 15.5C9.5 15.5 7.5 13.4 7.5 10.7C7.5 6.8 12 2 12 2Z" fill="currentColor" opacity="0.9"/>
+          <rect x="10.2" y="16.5" width="3.6" height="5.5" rx="1.2" fill="currentColor" opacity="0.55"/>
+        </svg>
+      </span>
+      <span class="brand-name">Wishwell</span>
+    </a>
+
+    <nav class="topbar-actions" aria-label="Celebration controls">
+      <button type="button" class="icon-pill icon-pill-accent creator-only" id="openShareModalBtn">
+        <span class="pill-icon" aria-hidden="true">✉</span>
+        <span class="pill-label">Personalize</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Right-Side Slide Indicator Dots -->
+  <nav class="slide-rail" aria-label="Page slides">
+    <a href="#slideWelcome" class="slide-dot is-active" data-slide-target="slideWelcome" aria-label="Slide 1: Welcome" title="Welcome"></a>
+    <a href="#slideScript" class="slide-dot" data-slide-target="slideScript" aria-label="Slide 2: Script Wishes" title="Script Wishes"></a>
+    <a href="#slideLetters" class="slide-dot" data-slide-target="slideLetters" aria-label="Slide 3: Family" title="Family"></a>
+    <a href="#slideModern" class="slide-dot" data-slide-target="slideModern" aria-label="Slide 4: Friends" title="Friends"></a>
+    <a href="#slideGolden" class="slide-dot" data-slide-target="slideGolden" aria-label="Slide 5: Golden Reel" title="Golden Reel"></a>
+    <a href="#slideStorybook" class="slide-dot" data-slide-target="slideStorybook" aria-label="Slide 6: Storybook" title="Storybook"></a>
+  </nav>
+
+  <!-- Main 6-Slide Scroll Journey -->
+  <main class="slides-container" id="slidesContainer">
+
+    <!-- SLIDE 1: Slow-Motion Welcome & Side Curtains -->
+    <section class="scroll-slide slide-welcome" id="slideWelcome" aria-label="Birthday welcome">
+      <div class="welcome-bg-portrait" aria-hidden="true"></div>
+      <div class="side-curtain side-curtain-left reveal-left" data-parallax-side="left" aria-hidden="true">
+        <span class="curtain-tag">✦ CELEBRATE</span>
+        <span class="curtain-line"></span>
+        <span class="curtain-script">Candlelight &amp; Stardust</span>
+      </div>
+
+      <div class="side-curtain side-curtain-right reveal-right" data-parallax-side="right" aria-hidden="true">
+        <span class="curtain-script">A Year of Wonder</span>
+        <span class="curtain-line"></span>
+        <span class="curtain-tag">MAKE A WISH ✦</span>
+      </div>
+
+      <div class="slide-inner slide-welcome-inner">
+        <h1 class="slowmo-hero-title" id="slowmoHeroTitle" aria-label="HAPPY BIRTHDAY NISHALLUUUU">
+          HAPPY BIRTHDAY NISHALLUUUU
+        </h1>
+
+        <p class="sender-note hidden reveal-fade" id="senderNoteDisplay"></p>
+
+        <p class="hero-lead reveal-fade" id="heroLeadText">
+          Scroll gently through six celebration slides — Script wishes, Family, Friends, Golden Reel, and the Birthday Girl Book finale.
+        </p>
+
+        <div class="welcome-actions reveal-fade">
+          <button type="button" class="secondary-btn" id="replaySlowmoBtn">
+            <span aria-hidden="true">✨</span>
+            <span>Replay Slow-Motion Reveal</span>
+          </button>
+          <a href="#slideScript" class="primary-btn scroll-cta-link">
+            <span>Scroll to Script Wishes</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+
+      <a href="#slideScript" class="scroll-cue" aria-label="Scroll down to Script wishes">
+        <span class="scroll-cue-text">Scroll down</span>
+        <span class="scroll-cue-arrow">↓</span>
+      </a>
+    </section>
+
+    <!-- SLIDE 2: SCRIPT (Poetic Polaroid Wishes & Personal Photos) -->
+    <section class="scroll-slide slide-script" id="slideScript" aria-label="Script wishes and Polaroid photos">
+      <div class="slide-inner mode-stage-shell">
+        <div class="mode-toolbar reveal-fade">
+          <div class="mode-toolbar-copy">
+            <h2 class="mode-stage-heading">Wishes &amp; Polaroid Moments</h2>
+          </div>
+          <div class="mode-toolbar-actions">
+            <button type="button" class="secondary-btn compact-btn creator-only" data-open-memories-tab="editorial">
+              <span aria-hidden="true">📷</span>
+              <span>Edit Script Photos &amp; Wishes</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="polaroid-stage">
+          <div class="polaroid-column reveal-left" data-parallax-side="left">
+            <figure class="polaroid-card tilt-left" data-photo-slot="script-0" tabindex="0" role="button" aria-label="Upload Script photo 1">
+              <div class="polaroid-tape" aria-hidden="true"></div>
+              <div class="photo-frame" data-slot-preview="script-0"></div>
+              <figcaption class="polaroid-caption" data-caption-slot="script-0">Golden hours &amp; endless smiles</figcaption>
+              <p class="polaroid-wish" data-wish-slot="script-0">“May your year shimmer softer and brighter than candlelight.”</p>
+              <span class="upload-pill">📷🎬 Photo or clip (2m)</span>
+            </figure>
+
+            <figure class="polaroid-card tilt-right-sm" data-photo-slot="script-1" tabindex="0" role="button" aria-label="Upload Script photo 2">
+              <div class="polaroid-tape" aria-hidden="true"></div>
+              <div class="photo-frame" data-slot-preview="script-1"></div>
+              <figcaption class="polaroid-caption" data-caption-slot="script-1">Laughter that stays forever</figcaption>
+              <p class="polaroid-wish" data-wish-slot="script-1">“Wishing you spontaneous adventures and cozy late nights.”</p>
+              <span class="upload-pill">📷🎬 Photo or clip (2m)</span>
+            </figure>
+          </div>
+
+          <div class="polaroid-center-note reveal-fade">
+            <span class="script-crest">✦</span>
+            <p class="script-wish-banner" id="scriptWishBanner">HAPPY BIRTHDAY NISHALLUUUU</p>
+            <p class="script-wish-sub">Every snapshot holds a wish waiting to come true.</p>
+            <a href="#slideLetters" class="primary-btn scroll-cta-link">
+              <span>Next: Family</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+
+          <div class="polaroid-column reveal-right" data-parallax-side="right">
+            <figure class="polaroid-card tilt-right" data-photo-slot="script-2" tabindex="0" role="button" aria-label="Upload Script photo 3">
+              <div class="polaroid-tape" aria-hidden="true"></div>
+              <div class="photo-frame" data-slot-preview="script-2"></div>
+              <figcaption class="polaroid-caption" data-caption-slot="script-2">Moments worth framing twice</figcaption>
+              <p class="polaroid-wish" data-wish-slot="script-2">“May every silent wish you make tonight bloom into reality.”</p>
+              <span class="upload-pill">📷🎬 Photo or clip (2m)</span>
+            </figure>
+
+            <figure class="polaroid-card tilt-left-sm" data-photo-slot="script-3" tabindex="0" role="button" aria-label="Upload Script photo 4">
+              <div class="polaroid-tape" aria-hidden="true"></div>
+              <div class="photo-frame" data-slot-preview="script-3"></div>
+              <figcaption class="polaroid-caption" data-caption-slot="script-3">To many more chapters</figcaption>
+              <p class="polaroid-wish" data-wish-slot="script-3">“Always surrounded by warmth, music, and people who adore you.”</p>
+              <span class="upload-pill">📷🎬 Photo or clip (2m)</span>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: FAMILY & LOVE (8 Family Pictures & Two Family Blessings) -->
+    <section class="scroll-slide slide-letters" id="slideLetters" aria-label="Family pictures and birthday blessings">
+      <div class="slide-inner mode-stage-shell">
+        <div class="mode-toolbar reveal-fade">
+          <div class="mode-toolbar-copy">
+            <h2 class="mode-stage-heading">Family</h2>
+          </div>
+          <div class="mode-toolbar-actions">
+            <button type="button" class="secondary-btn compact-btn creator-only" data-open-memories-tab="letters">
+              <span aria-hidden="true">👨‍👩‍👧‍👦</span>
+              <span>Edit 9 Family Pics &amp; Notes</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="letters-grid">
+          <article class="letter-card reveal-left" data-parallax-side="left">
+            <div class="wax-seal" aria-hidden="true">✦</div>
+            <h3 class="letter-heading" id="letterOneTitle">Where Every Laugh Begins at Home</h3>
+            <div class="letter-photo-tuck" data-photo-slot="letters-0" tabindex="0" role="button" aria-label="Upload Family picture 1">
+              <div class="photo-frame letter-photo-frame" data-slot-preview="letters-0"></div>
+              <p class="letter-photo-caption" data-caption-slot="letters-0">The warmth of family together</p>
+              <span class="upload-pill">📷🎬 Add photo/clip</span>
+            </div>
+            <p class="letter-body" id="letterOneBody">
+              Every milestone feels sweeter because we get to celebrate it together as a family. Thank you for filling our home with laughter, kindness, and endless light.
+            </p>
+          </article>
+
+          <article class="letter-card reveal-right" data-parallax-side="right">
+            <div class="wax-seal wax-seal-gold" aria-hidden="true">★</div>
+            <h3 class="letter-heading" id="letterTwoTitle">Always Cheering You On</h3>
+            <div class="letter-photo-tuck" data-photo-slot="letters-1" tabindex="0" role="button" aria-label="Upload Family picture 2">
+              <div class="photo-frame letter-photo-frame" data-slot-preview="letters-1"></div>
+              <p class="letter-photo-caption" data-caption-slot="letters-1">Our proudest moments</p>
+              <span class="upload-pill">📷🎬 Add photo/clip</span>
+            </div>
+            <p class="letter-body" id="letterTwoBody">
+              No matter where life takes you this year, you always have a family cheering the loudest for your dreams and waiting with open arms at home.
+            </p>
+          </article>
+        </div>
+
+        <!-- 6 Additional Family Pictures (Completing 8 Family Pics on Slide 3) -->
+        <div class="family-gallery-grid">
+          <figure class="family-card reveal-left" data-parallax-side="left" data-photo-slot="letters-2" tabindex="0" role="button" aria-label="Upload Family picture 3">
+            <div class="photo-frame family-photo-frame" data-slot-preview="letters-2"></div>
+            <figcaption class="family-caption" data-caption-slot="letters-2">Together is our favorite place</figcaption>
+            <span class="upload-pill">📷🎬 Add pic/clip</span>
+          </figure>
+
+          <figure class="family-card reveal-fade" data-photo-slot="letters-3" tabindex="0" role="button" aria-label="Upload Family picture 4">
+            <div class="photo-frame family-photo-frame" data-slot-preview="letters-3"></div>
+            <figcaption class="family-caption" data-caption-slot="letters-3">Generations of love</figcaption>
+            <span class="upload-pill">📷🎬 Add pic/clip</span>
+          </figure>
+
+          <figure class="family-card reveal-right" data-parallax-side="right" data-photo-slot="letters-4" tabindex="0" role="button" aria-label="Upload Family picture 5">
+            <div class="photo-frame family-photo-frame" data-slot-preview="letters-4"></div>
+            <figcaption class="family-caption" data-caption-slot="letters-4">Festivals, meals &amp; memories</figcaption>
+            <span class="upload-pill">📷🎬 Add pic/clip</span>
+          </figure>
+
+          <figure class="family-card reveal-left" data-parallax-side="left" data-photo-slot="letters-5" tabindex="0" role="button" aria-label="Upload Family picture 6">
+            <div class="photo-frame family-photo-frame" data-slot-preview="letters-5"></div>
+            <figcaption class="family-caption" data-caption-slot="letters-5">Smiles passed down</figcaption>
+            <span class="upload-pill">📷🎬 Add pic/clip</span>
+          </figure>
+
+          <figure class="family-card reveal-fade" data-photo-slot="letters-6" tabindex="0" role="button" aria-label="Upload Family picture 7">
+            <div class="photo-frame family-photo-frame" data-slot-preview="letters-6"></div>
+            <figcaption class="family-caption" data-caption-slot="letters-6">Always family, always home</figcaption>
+            <span class="upload-pill">📷🎬 Add pic/clip</span>
+          </figure>
+
+          <figure class="family-card reveal-right" data-parallax-side="right" data-photo-slot="letters-7" tabindex="0" role="button" aria-label="Upload Family picture 8">
+            <div class="photo-frame family-photo-frame" data-slot-preview="letters-7"></div>
+            <figcaption class="family-caption" data-caption-slot="letters-7">Forever blessed with you</figcaption>
+            <span class="upload-pill">📷🎬 Add pic/clip</span>
+          </figure>
+
+          <figure class="family-card reveal-fade" data-photo-slot="letters-8" tabindex="0" role="button" aria-label="Upload Family picture 9">
+            <div class="photo-frame family-photo-frame" data-slot-preview="letters-8"></div>
+            <figcaption class="family-caption" data-caption-slot="letters-8">Our greatest blessing</figcaption>
+            <span class="upload-pill">📷🎬 Add pic/clip</span>
+          </figure>
+        </div>
+
+        <div class="slide-center-cta reveal-fade">
+          <a href="#slideModern" class="primary-btn scroll-cta-link">
+            <span>Next: Friends ↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: FRIENDS (Asymmetric Kinetic Bento Magazine Grid) -->
+    <section class="scroll-slide slide-modern" id="slideModern" aria-label="Friends photo collage">
+      <div class="slide-inner mode-stage-shell">
+        <div class="mode-toolbar reveal-fade">
+          <div class="mode-toolbar-copy">
+            <h2 class="mode-stage-heading">Friends</h2>
+          </div>
+          <div class="mode-toolbar-actions">
+            <button type="button" class="secondary-btn compact-btn creator-only" data-open-memories-tab="modern">
+              <span aria-hidden="true">📷</span>
+              <span>Edit Friends Pics</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bento-grid">
+          <figure class="bento-tile bento-hero reveal-left" data-parallax-side="left" data-photo-slot="modern-0" tabindex="0" role="button" aria-label="Upload Friends spotlight photo 1">
+            <div class="photo-frame bento-photo-frame" data-slot-preview="modern-0"></div>
+            <div class="bento-overlay">
+              <span class="bento-kicker">01 / FRIENDS</span>
+              <figcaption class="bento-caption" data-caption-slot="modern-0">Partner in Crime</figcaption>
+            </div>
+            <span class="upload-pill">📷🎬 Swap media</span>
+          </figure>
+
+          <div class="bento-manifesto reveal-fade">
+            <div class="bento-stat-row">
+              <span class="bento-chip">FOREVER CREW</span>
+              <span class="bento-chip bento-chip-accent" id="modernEditionBadge">NISHALLUUUU &amp; FRIENDS</span>
+            </div>
+            <h3 class="bento-manifesto-title" id="modernManifestoTitle">Real Friends. Unforgettable Memories.</h3>
+            <p class="bento-manifesto-body" id="modernManifestoBody">
+              Late-night talks, inside jokes nobody else gets, spontaneous trips, and friendships that feel like home.
+            </p>
+            <a href="#slideGolden" class="primary-btn scroll-cta-link">
+              <span>Next: Golden Reel ↓</span>
+            </a>
+          </div>
+
+          <div class="bento-side-stack reveal-right" data-parallax-side="right">
+            <div class="bento-pair">
+              <figure class="bento-tile bento-square" data-photo-slot="modern-1" tabindex="0" role="button" aria-label="Upload Friends photo 2">
+                <div class="photo-frame bento-photo-frame" data-slot-preview="modern-1"></div>
+                <div class="bento-overlay">
+                  <span class="bento-kicker">02</span>
+                  <figcaption class="bento-caption" data-caption-slot="modern-1">Always Laughing</figcaption>
+                </div>
+                <span class="upload-pill">📷🎬 Swap</span>
+              </figure>
+
+              <figure class="bento-tile bento-square" data-photo-slot="modern-2" tabindex="0" role="button" aria-label="Upload Friends photo 3">
+                <div class="photo-frame bento-photo-frame" data-slot-preview="modern-2"></div>
+                <div class="bento-overlay">
+                  <span class="bento-kicker">03</span>
+                  <figcaption class="bento-caption" data-caption-slot="modern-2">Best Memories</figcaption>
+                </div>
+                <span class="upload-pill">📷🎬 Swap</span>
+              </figure>
+            </div>
+
+            <figure class="bento-tile bento-wide" data-photo-slot="modern-3" tabindex="0" role="button" aria-label="Upload Friends photo 4">
+              <div class="photo-frame bento-photo-frame" data-slot-preview="modern-3"></div>
+              <div class="bento-overlay">
+                <span class="bento-kicker">04 / SQUAD GOALS</span>
+                <figcaption class="bento-caption" data-caption-slot="modern-3">Cheers to Every Adventure</figcaption>
+              </div>
+              <span class="upload-pill">📷🎬 Swap media</span>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: GOLDEN REEL (Cinema Filmstrip Highlights) -->
+    <section class="scroll-slide slide-golden" id="slideGolden" aria-label="Golden Reel memory highlights">
+      <div class="slide-inner mode-stage-shell">
+        <div class="mode-toolbar reveal-fade">
+          <div class="mode-toolbar-copy">
+            <h2 class="mode-stage-heading">Scenes We Never Want to Forget</h2>
+          </div>
+          <div class="mode-toolbar-actions">
+            <button type="button" class="secondary-btn compact-btn golden-music-btn" id="goldenMusicBtn" aria-pressed="false">
+              <span aria-hidden="true">🎵</span>
+              <span id="goldenMusicLabel">Scene 1 Music</span>
+            </button>
+            <button type="button" class="secondary-btn compact-btn creator-only" data-open-memories-tab="golden">
+              <span aria-hidden="true">🎞</span>
+              <span>Edit Golden Reel Pics</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="filmstrip-shell">
+          <div class="film-sprockets" aria-hidden="true"></div>
+
+          <div class="filmstrip-frames">
+            <figure class="film-frame reveal-left" data-parallax-side="left" data-photo-slot="golden-0" tabindex="0" role="button" aria-label="Upload Golden Reel photo 1">
+              <span class="film-code">SCENE 01</span>
+              <div class="photo-frame film-photo-frame" data-slot-preview="golden-0"></div>
+              <figcaption class="film-caption" data-caption-slot="golden-0">The day everything felt effortless</figcaption>
+              <p class="film-note" data-wish-slot="golden-0">“Some moments shine brighter every time we look back.”</p>
+              <span class="upload-pill">📷🎬 Swap scene</span>
+            </figure>
+
+            <figure class="film-frame reveal-fade" data-photo-slot="golden-1" tabindex="0" role="button" aria-label="Upload Golden Reel photo 2">
+              <span class="film-code">SCENE 02</span>
+              <div class="photo-frame film-photo-frame" data-slot-preview="golden-1"></div>
+              <figcaption class="film-caption" data-caption-slot="golden-1">Unstoppable laughter &amp; sunshine</figcaption>
+              <p class="film-note" data-wish-slot="golden-1">“Here is to a hundred more frames just like this one.”</p>
+              <span class="upload-pill">📷🎬 Swap scene</span>
+            </figure>
+
+            <figure class="film-frame reveal-right" data-parallax-side="right" data-photo-slot="golden-2" tabindex="0" role="button" aria-label="Upload Golden Reel photo 3">
+              <span class="film-code">SCENE 03</span>
+              <div class="photo-frame film-photo-frame" data-slot-preview="golden-2"></div>
+              <figcaption class="film-caption" data-caption-slot="golden-2">Pure golden-hour magic</figcaption>
+              <p class="film-note" data-wish-slot="golden-2">“Every frame with you belongs in a favorite movie.”</p>
+              <span class="upload-pill">📷🎬 Swap scene</span>
+            </figure>
+          </div>
+
+          <div class="film-sprockets" aria-hidden="true"></div>
+        </div>
+
+        <div class="slide-center-cta reveal-fade">
+          <a href="#slideStorybook" class="primary-btn scroll-cta-link">
+            <span>Final Slide: Storybook ↓</span>
+          </a>
+        </div>
+      </div>
+
+      <audio id="goldenSlideAudio" src="media/golden-theme.m4a" loop preload="auto"></audio>
+    </section>
+
+    <!-- SLIDE 6 (LAST SLIDE): BIRTHDAY GIRL FLIPBOOK (Multi-Page Photo & Memory Book) -->
+    <section class="scroll-slide slide-storybook" id="slideStorybook" aria-label="Birthday Girl photo book finale">
+      <div class="slide-inner mode-stage-shell">
+        <div class="mode-toolbar book-toolbar reveal-fade">
+          <div class="mode-toolbar-actions">
+            <button type="button" class="secondary-btn compact-btn creator-only" data-open-memories-tab="storybook">
+              <span aria-hidden="true">✎</span>
+              <span>Edit 18 Book Photos</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="storybook-spread reveal-fade" id="storybookBook">
+          <div class="book-flip-leaf" id="bookFlipLeaf" aria-hidden="true"></div>
+
+          <!-- Spread 1: Pages 01-02 Full Cover Pages (storybook-0..1) -->
+          <div class="book-spread-view is-active" data-book-spread="0">
+            <article class="book-page book-page-left book-page-cover-only">
+              <figure class="book-cover-card" data-photo-slot="storybook-0" tabindex="0" role="button" aria-label="Change full cover photo for Page 01">
+                <div class="photo-frame book-cover-frame" data-slot-preview="storybook-0"></div>
+                <span class="book-cover-page-badge" aria-hidden="true">Page 01</span>
+                <span class="upload-pill">📷🎬 Change cover</span>
+              </figure>
+            </article>
+
+            <div class="book-spine" aria-hidden="true">
+              <div class="spine-stitch"></div>
+              <span class="spine-ribbon">✦</span>
+              <div class="spine-stitch"></div>
+            </div>
+
+            <article class="book-page book-page-right book-page-cover-only">
+              <figure class="book-cover-card" data-photo-slot="storybook-1" tabindex="0" role="button" aria-label="Change full cover photo for Page 02">
+                <div class="photo-frame book-cover-frame" data-slot-preview="storybook-1"></div>
+                <span class="book-cover-page-badge" aria-hidden="true">Page 02</span>
+                <span class="upload-pill">📷🎬 Change cover</span>
+              </figure>
+            </article>
+          </div>
+
+          <!-- Spread 2: Pages 03-04 (storybook-2..9) -->
+          <div class="book-spread-view" data-book-spread="1" hidden>
+            <article class="book-page book-page-left">
+              <div class="book-page-top book-page-top-only">
+                <span class="book-page-num">Page 03</span>
+              </div>
+              <div class="book-photo-grid">
+                <figure class="book-photo-card" data-photo-slot="storybook-2" tabindex="0" role="button" aria-label="Upload Birthday Girl photo 3">
+                  <div class="photo-frame book-mini-frame" data-slot-preview="storybook-2"></div>
+                  <span class="upload-pill">📷🎬 Photo/clip</span>
+                </figure>
+                <figure class="book-photo-card" data-photo-slot="storybook-3" tabindex="0" role="button" aria-label="Upload Birthday Girl photo 4">
+                  <div class="photo-frame book-mini-frame" data-slot-preview="storybook-3"></div>
+                  <span class="upload-pill">📷🎬 Photo/clip</span>
+                </figure>
+                <figure class="book-photo-card" data-photo-slot="storybook-4" tabindex="0" role="button" aria-label="Upload Birthday Girl photo 5">
+                  <div class="photo-frame book-mini-frame" data-slot-preview="storybook-4"></div>
+                  <span class="upload-pill">📷🎬 Photo/clip</span>
+                </figure>
+                <figure class="book-photo-card" data-photo-slot="storybook-5" tabindex="0" role="button" aria-label="Upload Birthday Girl photo 6">
+                  <div class="photo-frame book-mini-frame" data-slot-preview="storybook-5"></div>
+                  <span class="upload-pill">📷🎬 Photo/clip</span>
+                </figure>
+              </div>
+              <div class="book-page-footer" aria-hidden="true"><span>— 03 —</span></div>
+            </article>
+
+            <div class="book-spine" aria-hidden="true">
+              <div class="spine-stitch"></div>
+              <span class="spine-ribbon">✦</span>
+              <div class="spine-stitch"></div>
+            </div>
+
+            <article class="book-page book-page-right">
+              <div class="book-page-top book-page-top-only">
+                <span class="book-page-num">Page 04</span>
+              </div>
+              <div class="book-photo-grid">
+                <figure class="book-photo-card" data-photo-slot="storybook-6" tabindex="0" role="button" aria-label="Upload Birthday Girl photo 7">
+                  <div class="photo-frame book-mini-frame" data-slot-preview="storybook-6"></div>
+                  <span class="upload-pill">📷🎬 Photo/clip</span>
+                </figure>
+                <figure class="book-photo-card" data-photo-slot="storybook-7" tabindex="0" role="button" aria-label="Upload Birthday Girl photo 8">
+                  <div class="photo-frame book-mini-frame" data-slot-preview="storybook-7"></div>
+                  <span class="upload-pill">📷🎬 Photo/clip</span>
+                </figure>
+                <figure class="book-photo-card" data-photo-slot="storybook-8" tabindex="0" role="button" aria-label="Upload Birthday Girl photo 9">
+                  <div class="photo-frame book-mini-frame" data-slot-preview="storybook-8"></div>
+                  <span class="upload-pill">📷🎬 Photo/clip</span>
+                </figure>
+                <figure class="book-photo-card" data-photo-slot="storybook-9" tabindex="0" role="button" aria-label="Upload Birthday Girl photo 10">
+                  <div class="photo-frame book-mini-frame" data-slot-preview="storybook-9"></div>
+                  <span class="upload-pill">📷🎬 Photo/clip</span>
+                </figure>
+              </div>
+              <div class="book-page-footer" aria-hidden="true"><span>— 04 —</span></div>
+            </article>
+          </div>
+
+          <!-- Spread 3: Pages 05-06 (storybook-10..17) -->
+          <div class="book-spread-view" data-book-spread="2" hidden>
+            <article class="book-page book-page-left">
+              <div class="book-page-top book-page-top-only">
+                <span class="book-page-num">Page 05</span>
+              </div>
+              <div class="book-photo-grid">
+                <figure class="book-photo-card" data-photo-slot="storybook-10" tabindex="0" role="button" aria-label="Upload Birthday Girl photo 11">
+                  <div class="photo-frame book-mini-frame" data-slot-preview="storybook-10"></div>
+                  <span class="upload-pill">📷🎬 Photo/clip</span>
+                </figure>
+                <figure class="book-photo-card" data-photo-slot="storybook-11" tabindex="0" role="button" aria-label="Upload Birthday Girl photo 12">
+                  <div class="photo-frame book-mini-frame" data-slot-preview="storybook-11"></div>
+                  <span class="upload-pill">📷🎬 Photo/clip</span>
+                </figure>
+                <figure class="book-photo-card" data-photo-slot="storybook-12" tabindex="0" role="button" aria-label="Upload Birthday Girl photo 13">
+                  <div class="photo-frame book-mini-frame" data-slot-preview="storybook-12"></div>
+                  <span class="upload-pill">📷🎬 Photo/clip</span>
+                </figure>
+                <figure class="book-photo-card" data-photo-slot="storybook-13" tabindex="0" role="button" aria-label="Upload Birthday Girl photo 14">
+                  <div class="photo-frame book-mini-frame" data-slot-preview="storybook-13"></div>
+                  <span class="upload-pill">📷🎬 Photo/clip</span>
+                </figure>
+              </div>
+              <div class="book-page-footer" aria-hidden="true"><span>— 05 —</span></div>
+            </article>
+
+            <div class="book-spine" aria-hidden="true">
+              <div class="spine-stitch"></div>
+              <span class="spine-ribbon">✦</span>
+              <div class="spine-stitch"></div>
+            </div>
+
+            <article class="book-page book-page-right">
+              <div class="book-page-top book-page-top-only">
+                <span class="book-page-num">Page 06</span>
+              </div>
+              <div class="book-photo-grid">
+                <figure class="book-photo-card" data-photo-slot="storybook-14" tabindex="0" role="button" aria-label="Upload Birthday Girl photo 15">
+                  <div class="photo-frame book-mini-frame" data-slot-preview="storybook-14"></div>
+                  <span class="upload-pill">📷🎬 Photo/clip</span>
+                </figure>
+                <figure class="book-photo-card" data-photo-slot="storybook-15" tabindex="0" role="button" aria-label="Upload Birthday Girl photo 16">
+                  <div class="photo-frame book-mini-frame" data-slot-preview="storybook-15"></div>
+                  <span class="upload-pill">📷🎬 Photo/clip</span>
+                </figure>
+                <figure class="book-photo-card" data-photo-slot="storybook-16" tabindex="0" role="button" aria-label="Upload Birthday Girl photo 17">
+                  <div class="photo-frame book-mini-frame" data-slot-preview="storybook-16"></div>
+                  <span class="upload-pill">📷🎬 Photo/clip</span>
+                </figure>
+                <figure class="book-photo-card" data-photo-slot="storybook-17" tabindex="0" role="button" aria-label="Upload Birthday Girl photo 18">
+                  <div class="photo-frame book-mini-frame" data-slot-preview="storybook-17"></div>
+                  <span class="upload-pill">📷🎬 Photo/clip</span>
+                </figure>
+              </div>
+              <div class="book-page-footer" aria-hidden="true"><span>— 06 —</span></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="book-flip-controls reveal-fade">
+          <button type="button" class="secondary-btn compact-btn" id="prevBookSpreadBtn" disabled>
+            <span aria-hidden="true">←</span>
+            <span>Previous Page</span>
+          </button>
+
+          <div class="book-page-status">
+            <span class="book-page-indicator" id="bookPageIndicator">Pages 01–02 of 06</span>
+            <div class="book-spread-dots" role="tablist" aria-label="Turn book pages">
+              <button type="button" class="book-dot is-active" data-goto-spread="0" role="tab" aria-selected="true" aria-label="Pages 01 and 02"></button>
+              <button type="button" class="book-dot" data-goto-spread="1" role="tab" aria-selected="false" aria-label="Pages 03 and 04"></button>
+              <button type="button" class="book-dot" data-goto-spread="2" role="tab" aria-selected="false" aria-label="Pages 05 and 06"></button>
+            </div>
+          </div>
+
+          <button type="button" class="primary-btn compact-btn" id="nextBookSpreadBtn">
+            <span>Turn Page</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <div class="book-cta-row bento-actions reveal-fade">
+          <button type="button" class="primary-btn" id="celebrateConfettiBtn">
+            <span aria-hidden="true">🎉</span>
+            <span>Celebrate Birthday</span>
+          </button>
+          <a href="#slideWelcome" class="secondary-btn scroll-cta-link">
+            <span>Back to Top ↑</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Hidden shared file picker for instant click-to-upload photo or 5-7s video clip -->
+      <input type="file" id="directPhotoInput" accept="image/*,video/mp4,video/webm,video/quicktime,video/*" class="hidden" />
+    </section>
+
+  </main>
+
+  <!-- Share / Personalize & Lock Modal -->
+  <div class="modal-backdrop hidden" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="shareModalTitle" class="modal-title">Personalize &amp; Lock Celebration</h2>
+        </div>
+        <button type="button" class="close-btn" id="closeShareModalBtn" aria-label="Close modal">✕</button>
+      </div>
+
+      <form id="personalizeForm" class="modal-form">
+        <div class="form-row">
+          <label class="field">
+            <span>Recipient Name</span>
+            <input type="text" id="inputRecipient" maxlength="36" value="NISHALLUUUU" placeholder="e.g., NISHALLUUUU" />
+          </label>
+          <label class="field">
+            <span>From (Optional)</span>
+            <input type="text" id="inputSender" maxlength="36" placeholder="e.g., Your Favorite People" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Personal Note Under Hero Title (Optional)</span>
+          <textarea id="inputNote" rows="2" maxlength="160" placeholder="Wishing you a year filled with warmth, laughter, and quiet magic."></textarea>
+        </label>
+
+        <div class="share-url-box hidden" id="shareUrlBox">
+          <input type="text" id="generatedShareUrl" readonly aria-label="Shareable wish link" />
+          <button type="button" class="secondary-btn" id="copyShareUrlBtn">Copy Link</button>
+        </div>
+
+        <div class="share-lock-notice hidden" id="shareLockNotice">
+          <p id="shareLockStatusText"></p>
+          <button type="button" class="secondary-btn compact-btn hidden" id="downloadConfigBtn">Download site-config.js</button>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" id="previewPersonalizedBtn">Apply Now</button>
+          <button type="submit" class="primary-btn" id="generateLockLinkBtn">Lock Photos &amp; Generate Link</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Personal Photos, Captions & Story Studio Modal -->
+  <div class="modal-backdrop hidden" id="memoriesModal" role="dialog" aria-modal="true" aria-labelledby="memoriesModalTitle">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <div>
+          <h2 id="memoriesModalTitle" class="modal-title">Add Your Photos, Captions &amp; Notes</h2>
+        </div>
+        <button type="button" class="close-btn" id="closeMemoriesModalBtn" aria-label="Close memories editor">✕</button>
+      </div>
+      <p class="modal-intro">Each slide has its own separate photos or video clips (up to 2 minutes) and captions — changing media in one slide never overwrites another.</p>
+
+      <div class="memories-mode-tabs" role="tablist" aria-label="Choose slide gallery to edit">
+        <button type="button" class="chip-btn is-active" data-memories-tab="editorial" role="tab" aria-selected="true">Script (4)</button>
+        <button type="button" class="chip-btn" data-memories-tab="letters" role="tab" aria-selected="false">Family (9)</button>
+        <button type="button" class="chip-btn" data-memories-tab="modern" role="tab" aria-selected="false">Friends (4)</button>
+        <button type="button" class="chip-btn" data-memories-tab="golden" role="tab" aria-selected="false">Golden Reel (3)</button>
+        <button type="button" class="chip-btn" data-memories-tab="storybook" role="tab" aria-selected="false">Birthday Book (18)</button>
+      </div>
+
+      <form id="memoriesForm" class="modal-form">
+        <div class="memories-slots-grid" id="memoriesSlotsGrid"></div>
+
+        <div id="memoriesLettersFields" class="memories-extra-fields hidden">
+          <div class="form-row">
+            <label class="field">
+              <span>Family Note I Heading</span>
+              <input type="text" id="inputLetterOneTitle" maxlength="70" />
+            </label>
+            <label class="field">
+              <span>Family Note II Heading</span>
+              <input type="text" id="inputLetterTwoTitle" maxlength="70" />
+            </label>
+          </div>
+          <label class="field">
+            <span>Family Note I Message</span>
+            <textarea id="inputLetterOneBody" rows="2" maxlength="320"></textarea>
+          </label>
+          <label class="field">
+            <span>Family Note II Message</span>
+            <textarea id="inputLetterTwoBody" rows="2" maxlength="320"></textarea>
+          </label>
+        </div>
+
+        <div id="memoriesModernFields" class="memories-extra-fields hidden">
+          <div class="form-row">
+            <label class="field">
+              <span>Friends Headline</span>
+              <input type="text" id="inputModernTitle" maxlength="70" />
+            </label>
+            <label class="field">
+              <span>Friends Subtitle</span>
+              <input type="text" id="inputModernBody" maxlength="160" />
+            </label>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="ghost-btn danger-text" id="resetMemoriesBtn">Reset to Defaults</button>
+          <button type="submit" class="primary-btn">Save Media &amp; Notes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Up to 2-Minute Video Clip Selector Modal -->
+  <div class="modal-backdrop modal-backdrop-elevated hidden" id="videoTrimModal" role="dialog" aria-modal="true" aria-labelledby="videoTrimTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="videoTrimTitle" class="modal-title">Pick Your Clip (Up to 2 Minutes)</h2>
+        </div>
+        <button type="button" class="close-btn" id="closeVideoTrimBtn" aria-label="Cancel video clip">✕</button>
+      </div>
+      <p class="modal-intro" id="videoTrimInfo">Choose where your video clip starts and how long it plays (up to 2 minutes).</p>
+
+      <div class="trim-preview-shell">
+        <video id="videoTrimPreview" class="trim-preview-video" playsinline muted autoplay></video>
+      </div>
+
+      <div class="trim-controls">
+        <div class="trim-row">
+          <span class="control-label">Clip Duration</span>
+          <div class="inline-font-pills" role="group" aria-label="Clip duration">
+            <button type="button" class="flavor-pill" data-trim-duration="30">30s</button>
+            <button type="button" class="flavor-pill" data-trim-duration="60">1 min</button>
+            <button type="button" class="flavor-pill" data-trim-duration="90">1m 30s</button>
+            <button type="button" class="flavor-pill is-active" data-trim-duration="120">2 min</button>
+          </div>
+        </div>
+
+        <label class="field">
+          <span>Start Time: <strong id="trimStartLabel">0:00</strong> — Ends at <strong id="trimEndLabel">2:00</strong></span>
+          <input type="range" id="trimStartRange" min="0" max="0" step="0.5" value="0" />
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="secondary-btn" id="cancelVideoTrimBtn">Cancel</button>
+        <button type="button" class="primary-btn" id="confirmVideoTrimBtn">Attach 2m Clip</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="site-config.js"></script>
+  <script src="audio.js"></script>
+  <script src="effects.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
