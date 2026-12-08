@@ -876,32 +876,9 @@ html[data-stage="celebrated"] .topbar {
   transform: scale(1.06);
 }
 
-.upload-pill {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: rgba(24, 16, 12, 0.72);
-  color: #fff8ef;
-  font-size: 0.72rem;
-  font-weight: 600;
-  opacity: 0;
-  transform: translateY(-3px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
-  pointer-events: none;
-  z-index: 4;
-}
-
 [data-photo-slot] {
   position: relative;
-  cursor: pointer;
-}
-
-[data-photo-slot]:hover .upload-pill,
-[data-photo-slot]:focus-visible .upload-pill {
-  opacity: 1;
-  transform: translateY(0);
+  cursor: default;
 }
 
 /* FORMAT 1: SCRIPT MODE — Romantic Polaroids & Handwritten Wishes */
