@@ -21,500 +21,985 @@
   <!-- Full-Viewport Confetti & Stardust Canvas -->
   <canvas id="celebrationCanvas" class="celebration-canvas" aria-hidden="true"></canvas>
 
-  <!-- Fixed Top Utility Header -->
-  <header class="topbar">
-    <a href="#slideWelcome" class="brand" id="brandReset" aria-label="Wishwell home">
-      <span class="brand-flame" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
-          <path d="M12 2C12 2 16.5 6.8 16.5 10.7C16.5 13.4 14.5 15.5 12 15.5C9.5 15.5 7.5 13.4 7.5 10.7C7.5 6.8 12 2 12 2Z" fill="currentColor" opacity="0.9"/>
-          <rect x="10.2" y="16.5" width="3.6" height="5.5" rx="1.2" fill="currentColor" opacity="0.55"/>
-        </svg>
-      </span>
-      <span class="brand-name">Wishwell</span>
-    </a>
+  <!-- Opening Full-Screen Frosted Mist & Smoke Reveal Overlay -->
+  <div class="hero-mist-veil" id="heroMistVeil" role="region" aria-label="Birthday Poster Veil">
+    <canvas id="heroMistCanvas" class="hero-mist-canvas" aria-hidden="true"></canvas>
 
-  </header>
+    <div class="hero-reveal-center">
+      <button type="button" class="hero-reveal-prompt" id="heroRevealBtn">Tap to Reveal</button>
+    </div>
+  </div>
 
-  <!-- Right-Side Slide Indicator Dots -->
-  <nav class="slide-rail" aria-label="Page slides">
-    <a href="#slideWelcome" class="slide-dot is-active" data-slide-target="slideWelcome" aria-label="Slide 1: Welcome" title="Welcome"></a>
-    <a href="#slideScript" class="slide-dot" data-slide-target="slideScript" aria-label="Slide 2: Script Wishes" title="Script Wishes"></a>
-    <a href="#slideLetters" class="slide-dot" data-slide-target="slideLetters" aria-label="Slide 3: Family" title="Family"></a>
-    <a href="#slideModern" class="slide-dot" data-slide-target="slideModern" aria-label="Slide 4: Friends" title="Friends"></a>
-    <a href="#slideGolden" class="slide-dot" data-slide-target="slideGolden" aria-label="Slide 5: Golden Reel" title="Golden Reel"></a>
-    <a href="#slideStorybook" class="slide-dot" data-slide-target="slideStorybook" aria-label="Slide 6: Storybook" title="Storybook"></a>
-  </nav>
-
-  <!-- Main 6-Slide Scroll Journey -->
+  <!-- Main Scroll Journey -->
   <main class="slides-container" id="slidesContainer">
 
-    <!-- SLIDE 1: Slow-Motion Welcome & Side Curtains -->
-    <section class="scroll-slide slide-welcome" id="slideWelcome" aria-label="Birthday welcome">
-      <div class="welcome-bg-portrait" aria-hidden="true"></div>
-      <div class="side-curtain side-curtain-left reveal-left" data-parallax-side="left" aria-hidden="true">
-        <span class="curtain-tag">✦ CELEBRATE</span>
-        <span class="curtain-line"></span>
-        <span class="curtain-script">Candlelight &amp; Stardust</span>
-      </div>
+    <!-- UNIFIED STORY UNIVERSE (Slides 1 -> 2 -> 3 share one seamless theme & Three.js 3D floral stage) -->
+    <div class="story-universe-stage" id="storyUniverseStage">
 
-      <div class="side-curtain side-curtain-right reveal-right" data-parallax-side="right" aria-hidden="true">
-        <span class="curtain-script">A Year of Wonder</span>
-        <span class="curtain-line"></span>
-        <span class="curtain-tag">MAKE A WISH ✦</span>
-      </div>
+      <!-- Layer 1: Sticky Full-Window Banner Portrait & Title (z-index: 1) -->
+      <div class="welcome-sticky-viewport" id="welcomeStickyViewport">
+        <div class="welcome-layer is-interactive" id="welcomeLayer">
+          <div class="welcome-bg-portrait">
+            <img
+              class="welcome-bg-img"
+              src="media/hero/banner.png"
+              alt="Nishalluuu smelling crimson bougainvillea blossoms in golden hour light"
+              width="2720"
+              height="1530"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </div>
+          <div class="welcome-scrim" aria-hidden="true"></div>
 
-      <div class="slide-inner slide-welcome-inner">
-        <h1 class="slowmo-hero-title" id="slowmoHeroTitle" aria-label="HAPPY BIRTHDAY NISHALLUUUU">
-          HAPPY BIRTHDAY NISHALLUUUU
-        </h1>
+          <div class="slide-inner slide-welcome-inner">
+            <p class="hero-kicker reveal-fade">Golden Hour · Celebrating You</p>
 
-        <p class="sender-note hidden reveal-fade" id="senderNoteDisplay"></p>
+            <h1 class="slowmo-hero-title" id="slowmoHeroTitle" aria-label="HAPPY BIRTHDAY NISHALLUUUU">
+              HAPPY BIRTHDAY NISHALLUUUU
+            </h1>
 
-        <p class="hero-lead reveal-fade" id="heroLeadText">
-          Scroll gently through six celebration slides — Script wishes, Family, Friends, Golden Reel, and the Birthday Girl Book finale.
-        </p>
+            <p class="sender-note hidden reveal-fade" id="senderNoteDisplay"></p>
+          </div>
 
-        <div class="welcome-actions reveal-fade">
-          <button type="button" class="secondary-btn" id="replaySlowmoBtn">
-            <span aria-hidden="true">✨</span>
-            <span>Replay Slow-Motion Reveal</span>
-          </button>
-          <a href="#slideScript" class="primary-btn scroll-cta-link">
-            <span>Scroll to Script Wishes</span>
-            <span aria-hidden="true">↓</span>
+          <a href="#slideScript" class="scroll-cue welcome-scroll-cue" id="welcomeScrollCue" aria-label="Enter chapters">
+            <span class="scroll-cue-text">Begin Story</span>
+            <span class="scroll-cue-arrow">↓</span>
           </a>
         </div>
       </div>
 
-      <a href="#slideScript" class="scroll-cue" aria-label="Scroll down to Script wishes">
-        <span class="scroll-cue-text">Scroll down</span>
+      <!-- Layer 2: Continuous Sticky Three.js 3D Florals & Embers (z-index: 2 — in front of Slide 1 banner, behind Slides 2 & 3 content) -->
+      <div class="universe-floral-sticky" id="universeFloralSticky" aria-hidden="true">
+        <canvas id="heroFloralCanvas" class="hero-floral-canvas"></canvas>
+      </div>
+
+      <!-- Layer 3: Slide 2 Sticky 4-Chapter Stage + Scroll Anchors (z-index: 3) -->
+      <div class="banner-chapter-stage" id="bannerChapterStage">
+        <div class="banner-chapter-viewport" id="bannerChapterViewport">
+          <div class="script-layer" id="scriptLayer" data-active-moment="0" aria-hidden="true">
+          <div class="script-mood-backdrop" aria-hidden="true"></div>
+
+          <div class="slide-inner script-stage-shell">
+            <div class="script-showcase-grid">
+
+              <!-- Left: 3D Depth Portrait Stack -->
+              <div class="script-photo-stage" id="scriptPhotoStage">
+                <div class="script-photo-deck" id="scriptPhotoDeck">
+                  <figure class="script-photo-card is-active" data-photo-slot="script-0" data-script-index="0">
+                    <div class="photo-frame script-portrait-frame" data-slot-preview="script-0"></div>
+                  </figure>
+                  <figure class="script-photo-card is-next" data-photo-slot="script-1" data-script-index="1">
+                    <div class="photo-frame script-portrait-frame" data-slot-preview="script-1"></div>
+                  </figure>
+                  <figure class="script-photo-card is-far" data-photo-slot="script-2" data-script-index="2">
+                    <div class="photo-frame script-portrait-frame" data-slot-preview="script-2"></div>
+                  </figure>
+                  <figure class="script-photo-card is-prev" data-photo-slot="script-3" data-script-index="3">
+                    <div class="photo-frame script-portrait-frame" data-slot-preview="script-3"></div>
+                  </figure>
+                </div>
+              </div>
+
+              <!-- Right: Love Letter Wish & Horizontal Chapter Switcher -->
+              <div class="script-editorial-panel">
+                <div class="script-panel-meta">
+                  <span class="script-chapter-index" id="scriptChapterIndex">01 / 04</span>
+                  <span class="script-chapter-divider" aria-hidden="true"></span>
+                  <span class="script-chapter-mood" id="scriptChapterMood">Golden Hour · Flowers</span>
+                </div>
+
+                <div class="script-wish-viewport" id="scriptWishViewport" aria-live="polite">
+                  <article class="script-wish-slide is-active" data-script-wish="0">
+                    <h2 class="script-chapter-caption" data-caption-slot="script-0">smelling the flowers</h2>
+                    <blockquote class="script-chapter-wish" data-wish-slot="script-0">The flowers are pretty, but I can't take my eyes off you. Happy birthday, my love 🌸</blockquote>
+                  </article>
+                  <article class="script-wish-slide" data-script-wish="1" aria-hidden="true">
+                    <h2 class="script-chapter-caption" data-caption-slot="script-1">Only You stays forever</h2>
+                    <blockquote class="script-chapter-wish" data-wish-slot="script-1">Even in a crowd full of people, my eyes only find you. Happy birthday, my love 🤍</blockquote>
+                  </article>
+                  <article class="script-wish-slide" data-script-wish="2" aria-hidden="true">
+                    <h2 class="script-chapter-caption" data-caption-slot="script-2">My Brightest Light</h2>
+                    <blockquote class="script-chapter-wish" data-wish-slot="script-2">All those lights, and you're still the brightest thing here. Happy birthday, my love 💛</blockquote>
+                  </article>
+                  <article class="script-wish-slide" data-script-wish="3" aria-hidden="true">
+                    <h2 class="script-chapter-caption" data-caption-slot="script-3">My Dream Girl</h2>
+                    <blockquote class="script-chapter-wish" data-wish-slot="script-3">You look like a dream, and the best part is that you're mine. Happy birthday, my love 💖</blockquote>
+                  </article>
+                </div>
+
+                <div class="script-controls-bar">
+                  <div class="script-chapter-rail" role="tablist" aria-label="Birthday story chapters">
+                    <button type="button" class="script-thumb-btn is-active" data-script-goto="0" role="tab" aria-selected="true" aria-label="Chapter 1: smelling the flowers">
+                      <span class="script-thumb-media" data-script-thumb="0"></span>
+                      <span class="script-thumb-meta">
+                        <span class="script-thumb-num">01</span>
+                        <span class="script-thumb-name">Flowers</span>
+                      </span>
+                    </button>
+                    <button type="button" class="script-thumb-btn" data-script-goto="1" role="tab" aria-selected="false" aria-label="Chapter 2: Only You stays forever">
+                      <span class="script-thumb-media" data-script-thumb="1"></span>
+                      <span class="script-thumb-meta">
+                        <span class="script-thumb-num">02</span>
+                        <span class="script-thumb-name">Only You</span>
+                      </span>
+                    </button>
+                    <button type="button" class="script-thumb-btn" data-script-goto="2" role="tab" aria-selected="false" aria-label="Chapter 3: My Brightest Light">
+                      <span class="script-thumb-media" data-script-thumb="2"></span>
+                      <span class="script-thumb-meta">
+                        <span class="script-thumb-num">03</span>
+                        <span class="script-thumb-name">Brightest</span>
+                      </span>
+                    </button>
+                    <button type="button" class="script-thumb-btn" data-script-goto="3" role="tab" aria-selected="false" aria-label="Chapter 4: My Dream Girl">
+                      <span class="script-thumb-media" data-script-thumb="3"></span>
+                      <span class="script-thumb-meta">
+                        <span class="script-thumb-num">04</span>
+                        <span class="script-thumb-name">Dream Girl</span>
+                      </span>
+                    </button>
+                  </div>
+
+                  <div class="script-scroll-progress" aria-hidden="true">
+                    <span class="script-scroll-progress-fill" id="scriptProgressFill"></span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <a href="#slideLetters" class="scroll-cue script-scroll-cue" aria-label="Continue to Family">
+            <span class="scroll-cue-text">Family</span>
+            <span class="scroll-cue-arrow">↓</span>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Invisible Scroll-Snap Anchors for #slideWelcome and 4-Step #slideScript -->
+      <section class="scroll-slide scroll-slide-anchor slide-welcome" id="slideWelcome" aria-label="Birthday welcome"></section>
+      <section class="scroll-slide scroll-slide-anchor slide-script" id="slideScript" aria-label="Four moments and birthday wishes">
+        <div class="script-scroll-step" aria-hidden="true"></div>
+        <div class="script-scroll-step" aria-hidden="true"></div>
+        <div class="script-scroll-step" aria-hidden="true"></div>
+        <div class="script-scroll-step script-scroll-step-last" aria-hidden="true"></div>
+      </section>
+    </div>
+
+    <!-- SLIDE 3: FAMILY & LOVE (Heirloom Tributes + Opposing Horizontal Scroll Tapestry) -->
+    <section class="scroll-slide slide-letters" id="slideLetters" aria-label="Family pictures and birthday blessings">
+      <div class="family-mandala-watermark" aria-hidden="true"></div>
+
+      <div class="slide-inner family-stage-shell">
+        <header class="family-header reveal-fade">
+          <p class="family-eyebrow">Roots &amp; Blessings</p>
+          <h2 class="family-heading">Family</h2>
+          <p class="family-lead">The love that raised her, the laughter that surrounds her, and the home she carries everywhere.</p>
+        </header>
+
+        <!-- Act 1: Two Heirloom Parent Tributes -->
+        <div class="pillars-grid">
+          <article class="pillar-folio pillar-folio-mom reveal-fade">
+            <div class="pillar-photo-col" data-photo-slot="letters-0" data-family-lightbox="0" role="button" tabindex="0" aria-label="View family photo 1">
+              <div class="wax-seal" aria-hidden="true">✦</div>
+              <div class="pillar-photo-frame photo-frame" data-slot-preview="letters-0"></div>
+              <p class="pillar-photo-caption" data-caption-slot="letters-0">A smile that brightens every room</p>
+            </div>
+            <div class="pillar-letter-col">
+              <span class="pillar-role-tag">Amma · Her Light</span>
+              <h3 class="pillar-heading" id="letterOneTitle">Thank You for Being Pure Light</h3>
+              <p class="pillar-body" id="letterOneBody">
+                I'm grateful to her for raising such a beautiful soul, and for trusting me to be part of her daughter's life. Without her, there would be no birthday girl to celebrate today. Thank you for her.
+              </p>
+            </div>
+          </article>
+
+          <article class="pillar-folio pillar-folio-dad reveal-fade">
+            <div class="pillar-photo-col" data-photo-slot="letters-1" data-family-lightbox="1" role="button" tabindex="0" aria-label="View family photo 2">
+              <div class="wax-seal wax-seal-gold" aria-hidden="true">★</div>
+              <div class="pillar-photo-frame photo-frame" data-slot-preview="letters-1"></div>
+              <p class="pillar-photo-caption" data-caption-slot="letters-1">Ready for the brightest year yet</p>
+            </div>
+            <div class="pillar-letter-col">
+              <span class="pillar-role-tag">Nanna · Her Strength</span>
+              <h3 class="pillar-heading" id="letterTwoTitle">For Everything Coming Next</h3>
+              <p class="pillar-body" id="letterTwoBody">
+                Behind her smile, there's a man who worked quietly so she could grow up happy. Everything good in her comes from him. Her kindness, her calm, the way she cares for people. I'm so thankful for him.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Act 2: Full-Bleed Opposing Horizontal Kinship Tapestry -->
+      <div class="family-tapestry-stage" id="familyTapestryStage" aria-label="Family moments gallery">
+        <!-- Upper Ribbon (glides left on scroll) -->
+        <div class="tapestry-ribbon tapestry-ribbon-top" id="tapestryRibbonTop">
+          <figure class="tapestry-tile tile-portrait" data-photo-slot="letters-2" data-family-lightbox="2" role="button" tabindex="0">
+            <div class="photo-frame tapestry-photo-frame" data-slot-preview="letters-2"></div>
+            <figcaption class="tapestry-caption" data-caption-slot="letters-2">Together is their favorite place</figcaption>
+          </figure>
+
+          <figure class="tapestry-tile tile-wide" data-photo-slot="letters-5" data-family-lightbox="5" role="button" tabindex="0">
+            <div class="photo-frame tapestry-photo-frame" data-slot-preview="letters-5"></div>
+            <figcaption class="tapestry-caption" data-caption-slot="letters-5">Smiles passed down</figcaption>
+          </figure>
+
+          <figure class="tapestry-tile tile-portrait" data-photo-slot="letters-3" data-family-lightbox="3" role="button" tabindex="0">
+            <div class="photo-frame tapestry-photo-frame" data-slot-preview="letters-3"></div>
+            <figcaption class="tapestry-caption" data-caption-slot="letters-3">Generations of love</figcaption>
+          </figure>
+
+          <figure class="tapestry-tile tile-square" data-photo-slot="letters-4" data-family-lightbox="4" role="button" tabindex="0">
+            <div class="photo-frame tapestry-photo-frame" data-slot-preview="letters-4"></div>
+            <figcaption class="tapestry-caption" data-caption-slot="letters-4">the protector</figcaption>
+          </figure>
+        </div>
+
+        <!-- Lower Ribbon (glides right on scroll) -->
+        <div class="tapestry-ribbon tapestry-ribbon-bottom" id="tapestryRibbonBottom">
+          <figure class="tapestry-tile tile-wide" data-photo-slot="letters-6" data-family-lightbox="6" role="button" tabindex="0">
+            <div class="photo-frame tapestry-photo-frame" data-slot-preview="letters-6"></div>
+            <figcaption class="tapestry-caption" data-caption-slot="letters-6">Always family, always home</figcaption>
+          </figure>
+
+          <figure class="tapestry-tile tile-square" data-photo-slot="letters-8" data-family-lightbox="8" role="button" tabindex="0">
+            <div class="photo-frame tapestry-photo-frame" data-slot-preview="letters-8"></div>
+            <figcaption class="tapestry-caption" data-caption-slot="letters-8">Our greatest blessing</figcaption>
+          </figure>
+
+          <figure class="tapestry-tile tile-wide" data-photo-slot="letters-7" data-family-lightbox="7" role="button" tabindex="0">
+            <div class="photo-frame tapestry-photo-frame" data-slot-preview="letters-7"></div>
+            <figcaption class="tapestry-caption" data-caption-slot="letters-7">Forever blessed with you</figcaption>
+          </figure>
+
+          <div class="tapestry-emblem-tile" aria-hidden="true">
+            <span class="tapestry-emblem-mark">✦</span>
+            <p class="tapestry-emblem-quote">“Where life begins and love never ends.”</p>
+          </div>
+        </div>
+      </div>
+
+      <a href="#slideModern" class="scroll-cue family-scroll-cue" aria-label="Continue to Friends">
+        <span class="scroll-cue-text">Friends</span>
         <span class="scroll-cue-arrow">↓</span>
       </a>
     </section>
 
-    <!-- SLIDE 2: SCRIPT (Poetic Polaroid Wishes & Personal Photos) -->
-    <section class="scroll-slide slide-script" id="slideScript" aria-label="Script wishes and Polaroid photos">
-      <div class="slide-inner mode-stage-shell">
-        <div class="mode-toolbar reveal-fade">
-          <div class="mode-toolbar-copy">
-            <h2 class="mode-stage-heading">Wishes &amp; Polaroid Moments</h2>
-          </div>
-        </div>
+    <!-- SLIDE 4: FRIENDS (6 Birthday Video Wishes — Interactive Story Reel & Queue) -->
+    <section class="scroll-slide slide-modern" id="slideModern" aria-label="Friends birthday video wishes">
+      <div class="friends-ambient-glow" aria-hidden="true"></div>
 
-        <div class="polaroid-stage">
-          <div class="polaroid-column reveal-left" data-parallax-side="left">
-            <figure class="polaroid-card tilt-left" data-photo-slot="script-0">
-              <div class="polaroid-tape" aria-hidden="true"></div>
-              <div class="photo-frame" data-slot-preview="script-0"></div>
-              <figcaption class="polaroid-caption" data-caption-slot="script-0">smelling the flowers</figcaption>
-              <p class="polaroid-wish" data-wish-slot="script-0">The flowers are pretty, but I can't take my eyes off you. Happy birthday, my love 🌸</p>
-            </figure>
+      <div class="slide-inner friends-stage-shell">
+        <div class="friends-stage-grid">
 
-            <figure class="polaroid-card tilt-right-sm" data-photo-slot="script-1">
-              <div class="polaroid-tape" aria-hidden="true"></div>
-              <div class="photo-frame" data-slot-preview="script-1"></div>
-              <figcaption class="polaroid-caption" data-caption-slot="script-1">Only You stays forever</figcaption>
-              <p class="polaroid-wish" data-wish-slot="script-1">Even in a crowd full of people, my eyes only find you. Happy birthday, my love 🤍</p>
-            </figure>
-          </div>
-
-          <div class="polaroid-center-note reveal-fade">
-            <span class="script-crest">✦</span>
-            <p class="script-wish-banner" id="scriptWishBanner">HAPPY BIRTHDAY NISHALLUUUU</p>
-            <p class="script-wish-sub">Every snapshot holds a wish waiting to come true.</p>
-            <a href="#slideLetters" class="primary-btn scroll-cta-link">
-              <span>Next: Family</span>
-              <span aria-hidden="true">↓</span>
-            </a>
-          </div>
-
-          <div class="polaroid-column reveal-right" data-parallax-side="right">
-            <figure class="polaroid-card tilt-right" data-photo-slot="script-2">
-              <div class="polaroid-tape" aria-hidden="true"></div>
-              <div class="photo-frame" data-slot-preview="script-2"></div>
-              <figcaption class="polaroid-caption" data-caption-slot="script-2">My Brightest Light</figcaption>
-              <p class="polaroid-wish" data-wish-slot="script-2">All those lights, and you're still the brightest thing here. Happy birthday, my love 💛</p>
-            </figure>
-
-            <figure class="polaroid-card tilt-left-sm" data-photo-slot="script-3">
-              <div class="polaroid-tape" aria-hidden="true"></div>
-              <div class="photo-frame" data-slot-preview="script-3"></div>
-              <figcaption class="polaroid-caption" data-caption-slot="script-3">My Dream Girl</figcaption>
-              <p class="polaroid-wish" data-wish-slot="script-3">You look like a dream, and the best part is that you're mine. Happy birthday, my love 💖</p>
-            </figure>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 3: FAMILY & LOVE (9 Family Pictures & Two Family Blessings) -->
-    <section class="scroll-slide slide-letters" id="slideLetters" aria-label="Family pictures and birthday blessings">
-      <div class="slide-inner mode-stage-shell">
-        <div class="mode-toolbar reveal-fade">
-          <div class="mode-toolbar-copy">
-            <h2 class="mode-stage-heading">Family</h2>
-          </div>
-        </div>
-
-        <div class="letters-grid">
-          <article class="letter-card reveal-left" data-parallax-side="left">
-            <div class="wax-seal" aria-hidden="true">✦</div>
-            <h3 class="letter-heading" id="letterOneTitle">Thank You for Being Pure Light</h3>
-            <div class="letter-photo-tuck" data-photo-slot="letters-0">
-              <div class="photo-frame letter-photo-frame" data-slot-preview="letters-0"></div>
-              <p class="letter-photo-caption" data-caption-slot="letters-0">A smile that brightens every room</p>
+          <!-- Left: 6-Card Fanned 9:16 Birthday Video Reel -->
+          <div class="friends-reel-column reveal-fade">
+            <div class="friends-story-bars" aria-hidden="true">
+              <span class="friends-story-seg" data-friend-seg="0"><span class="friends-story-seg-fill"></span></span>
+              <span class="friends-story-seg" data-friend-seg="1"><span class="friends-story-seg-fill"></span></span>
+              <span class="friends-story-seg" data-friend-seg="2"><span class="friends-story-seg-fill"></span></span>
+              <span class="friends-story-seg" data-friend-seg="3"><span class="friends-story-seg-fill"></span></span>
+              <span class="friends-story-seg" data-friend-seg="4"><span class="friends-story-seg-fill"></span></span>
+              <span class="friends-story-seg" data-friend-seg="5"><span class="friends-story-seg-fill"></span></span>
             </div>
-            <p class="letter-body" id="letterOneBody">
-              I'm grateful to her for raising such a beautiful soul, and for trusting me to be part of her daughter's life. Without her, there would be no birthday girl to celebrate today. Thank you for her.
-            </p>
-          </article>
 
-          <article class="letter-card reveal-right" data-parallax-side="right">
-            <div class="wax-seal wax-seal-gold" aria-hidden="true">★</div>
-            <h3 class="letter-heading" id="letterTwoTitle">For Everything Coming Next</h3>
-            <div class="letter-photo-tuck" data-photo-slot="letters-1">
-              <div class="photo-frame letter-photo-frame" data-slot-preview="letters-1"></div>
-              <p class="letter-photo-caption" data-caption-slot="letters-1">Ready for the brightest year yet</p>
+            <div class="friends-reel-deck" id="friendsReelDeck">
+              <figure class="friend-reel-card is-active" data-photo-slot="modern-0" data-friend-card="0">
+                <div class="photo-frame friend-video-frame" data-slot-preview="modern-0"></div>
+                <div class="friend-card-scrim" aria-hidden="true"></div>
+                <div class="friend-card-meta">
+                  <span class="friend-card-num">01 / 06</span>
+                  <figcaption class="friend-card-name" data-caption-slot="modern-0">Amani</figcaption>
+                </div>
+              </figure>
+
+              <figure class="friend-reel-card is-next-1" data-photo-slot="modern-1" data-friend-card="1">
+                <div class="photo-frame friend-video-frame" data-slot-preview="modern-1"></div>
+                <div class="friend-card-scrim" aria-hidden="true"></div>
+                <div class="friend-card-meta">
+                  <span class="friend-card-num">02 / 06</span>
+                  <figcaption class="friend-card-name" data-caption-slot="modern-1">Charishma</figcaption>
+                </div>
+              </figure>
+
+              <figure class="friend-reel-card is-next-2 is-rotated-clip" data-photo-slot="modern-2" data-friend-card="2">
+                <div class="photo-frame friend-video-frame" data-slot-preview="modern-2"></div>
+                <div class="friend-card-scrim" aria-hidden="true"></div>
+                <div class="friend-card-meta">
+                  <span class="friend-card-num">03 / 06</span>
+                  <figcaption class="friend-card-name" data-caption-slot="modern-2">Hamsini</figcaption>
+                </div>
+              </figure>
+
+              <figure class="friend-reel-card is-hidden is-rotated-clip" data-photo-slot="modern-3" data-friend-card="3">
+                <div class="photo-frame friend-video-frame" data-slot-preview="modern-3"></div>
+                <div class="friend-card-scrim" aria-hidden="true"></div>
+                <div class="friend-card-meta">
+                  <span class="friend-card-num">04 / 06</span>
+                  <figcaption class="friend-card-name" data-caption-slot="modern-3">Saranya</figcaption>
+                </div>
+              </figure>
+
+              <figure class="friend-reel-card is-prev-2" data-photo-slot="modern-4" data-friend-card="4">
+                <div class="photo-frame friend-video-frame" data-slot-preview="modern-4"></div>
+                <div class="friend-card-scrim" aria-hidden="true"></div>
+                <div class="friend-card-meta">
+                  <span class="friend-card-num">05 / 06</span>
+                  <figcaption class="friend-card-name" data-caption-slot="modern-4">Shresta</figcaption>
+                </div>
+              </figure>
+
+              <figure class="friend-reel-card is-prev-1" data-photo-slot="modern-5" data-friend-card="5">
+                <div class="photo-frame friend-video-frame" data-slot-preview="modern-5"></div>
+                <div class="friend-card-scrim" aria-hidden="true"></div>
+                <div class="friend-card-meta">
+                  <span class="friend-card-num">06 / 06</span>
+                  <figcaption class="friend-card-name" data-caption-slot="modern-5">Yasaswini</figcaption>
+                </div>
+              </figure>
             </div>
-            <p class="letter-body" id="letterTwoBody">
-              Behind her smile, there's a man who worked quietly so she could grow up happy. Everything good in her comes from him. Her kindness, her calm, the way she cares for people. I'm so thankful for him.
-            </p>
-          </article>
-        </div>
-
-        <!-- 7 Additional Family Pictures (Completing 9 Family Pics on Slide 3) -->
-        <div class="family-gallery-grid">
-          <figure class="family-card reveal-left" data-parallax-side="left" data-photo-slot="letters-2">
-            <div class="photo-frame family-photo-frame" data-slot-preview="letters-2"></div>
-            <figcaption class="family-caption" data-caption-slot="letters-2">Together is their favorite place</figcaption>
-          </figure>
-
-          <figure class="family-card reveal-fade" data-photo-slot="letters-3">
-            <div class="photo-frame family-photo-frame" data-slot-preview="letters-3"></div>
-            <figcaption class="family-caption" data-caption-slot="letters-3">Generations of love</figcaption>
-          </figure>
-
-          <figure class="family-card reveal-right" data-parallax-side="right" data-photo-slot="letters-4">
-            <div class="photo-frame family-photo-frame" data-slot-preview="letters-4"></div>
-            <figcaption class="family-caption" data-caption-slot="letters-4">the protector</figcaption>
-          </figure>
-
-          <figure class="family-card reveal-left" data-parallax-side="left" data-photo-slot="letters-5">
-            <div class="photo-frame family-photo-frame" data-slot-preview="letters-5"></div>
-            <figcaption class="family-caption" data-caption-slot="letters-5">Smiles passed down</figcaption>
-          </figure>
-
-          <figure class="family-card reveal-fade" data-photo-slot="letters-6">
-            <div class="photo-frame family-photo-frame" data-slot-preview="letters-6"></div>
-            <figcaption class="family-caption" data-caption-slot="letters-6">Always family, always home</figcaption>
-          </figure>
-
-          <figure class="family-card reveal-right" data-parallax-side="right" data-photo-slot="letters-7">
-            <div class="photo-frame family-photo-frame" data-slot-preview="letters-7"></div>
-            <figcaption class="family-caption" data-caption-slot="letters-7">Forever blessed with you</figcaption>
-          </figure>
-
-          <figure class="family-card reveal-fade" data-photo-slot="letters-8">
-            <div class="photo-frame family-photo-frame" data-slot-preview="letters-8"></div>
-            <figcaption class="family-caption" data-caption-slot="letters-8">Our greatest blessing</figcaption>
-          </figure>
-        </div>
-
-        <div class="slide-center-cta reveal-fade">
-          <a href="#slideModern" class="primary-btn scroll-cta-link">
-            <span>Next: Friends ↓</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 4: FRIENDS (Asymmetric Kinetic Bento Magazine Grid) -->
-    <section class="scroll-slide slide-modern" id="slideModern" aria-label="Friends photo collage">
-      <div class="slide-inner mode-stage-shell">
-        <div class="mode-toolbar reveal-fade">
-          <div class="mode-toolbar-copy">
-            <h2 class="mode-stage-heading">Friends</h2>
           </div>
-        </div>
 
-        <div class="bento-grid">
-          <figure class="bento-tile bento-hero reveal-left" data-parallax-side="left" data-photo-slot="modern-0">
-            <div class="photo-frame bento-photo-frame" data-slot-preview="modern-0"></div>
-            <div class="bento-overlay">
-              <span class="bento-kicker">01 / FRIENDS</span>
-              <figcaption class="bento-caption" data-caption-slot="modern-0">Main Character Energy</figcaption>
+          <!-- Right: Editorial Squad Header, Active Wish Note & Friend Queue -->
+          <div class="friends-editorial-panel reveal-fade">
+            <div class="friends-badge-row">
+              <span class="friends-chip">FOREVER CREW</span>
+              <span class="friends-chip friends-chip-accent" id="modernEditionBadge">NISHALLUUUU &amp; FRIENDS</span>
             </div>
-          </figure>
 
-          <div class="bento-manifesto reveal-fade">
-            <div class="bento-stat-row">
-              <span class="bento-chip">FOREVER CREW</span>
-              <span class="bento-chip bento-chip-accent" id="modernEditionBadge">NISHALLUUUU &amp; FRIENDS</span>
-            </div>
-            <h3 class="bento-manifesto-title" id="modernManifestoTitle">Unfiltered Joy. Fearless Year Ahead.</h3>
-            <p class="bento-manifesto-body" id="modernManifestoBody">
+            <h2 class="friends-heading" id="modernManifestoTitle">Unfiltered Joy. Fearless Year Ahead.</h2>
+            <p class="friends-lead" id="modernManifestoBody">
               Big energy, louder laughter, dream destinations, and every wild goal checked off one by one.
             </p>
-            <a href="#slideGolden" class="primary-btn scroll-cta-link">
-              <span>Next: Golden Reel ↓</span>
-            </a>
-          </div>
 
-          <div class="bento-side-stack reveal-right" data-parallax-side="right">
-            <div class="bento-pair">
-              <figure class="bento-tile bento-square" data-photo-slot="modern-1">
-                <div class="photo-frame bento-photo-frame" data-slot-preview="modern-1"></div>
-                <div class="bento-overlay">
-                  <span class="bento-kicker">02</span>
-                  <figcaption class="bento-caption" data-caption-slot="modern-1">Best Vibes</figcaption>
-                </div>
-              </figure>
-
-              <figure class="bento-tile bento-square" data-photo-slot="modern-2">
-                <div class="photo-frame bento-photo-frame" data-slot-preview="modern-2"></div>
-                <div class="bento-overlay">
-                  <span class="bento-kicker">03</span>
-                  <figcaption class="bento-caption" data-caption-slot="modern-2">Core Memories</figcaption>
-                </div>
-              </figure>
+            <div class="friends-now-playing" id="friendsNowPlaying">
+              <span class="friends-np-kicker">Now Wishing</span>
+              <div class="friends-np-row">
+                <strong class="friends-np-name" id="friendActiveName">Amani</strong>
+                <span class="friends-eq" id="friendsEqBars" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </span>
+              </div>
+              <p class="friends-np-wish" id="friendActiveWish">Short, sweet, and straight from the heart 💛</p>
             </div>
 
-            <figure class="bento-tile bento-wide" data-photo-slot="modern-3">
-              <div class="photo-frame bento-photo-frame" data-slot-preview="modern-3"></div>
-              <div class="bento-overlay">
-                <span class="bento-kicker">04 / SQUAD GOALS</span>
-                <figcaption class="bento-caption" data-caption-slot="modern-3">Here’s to Everything Next</figcaption>
-              </div>
-            </figure>
+            <div class="friends-queue-list" id="friendsQueueList" role="tablist" aria-label="Choose a friend's birthday wish">
+              <button type="button" class="friend-queue-btn is-active" data-friend-goto="0" role="tab" aria-selected="true">
+                <span class="fq-index">01</span>
+                <span class="fq-name" data-caption-slot="modern-0">Amani</span>
+                <span class="fq-dur">0:04</span>
+              </button>
+              <button type="button" class="friend-queue-btn" data-friend-goto="1" role="tab" aria-selected="false">
+                <span class="fq-index">02</span>
+                <span class="fq-name" data-caption-slot="modern-1">Charishma</span>
+                <span class="fq-dur">0:04</span>
+              </button>
+              <button type="button" class="friend-queue-btn" data-friend-goto="2" role="tab" aria-selected="false">
+                <span class="fq-index">03</span>
+                <span class="fq-name" data-caption-slot="modern-2">Hamsini</span>
+                <span class="fq-dur">0:03</span>
+              </button>
+              <button type="button" class="friend-queue-btn" data-friend-goto="3" role="tab" aria-selected="false">
+                <span class="fq-index">04</span>
+                <span class="fq-name" data-caption-slot="modern-3">Saranya</span>
+                <span class="fq-dur">0:03</span>
+              </button>
+              <button type="button" class="friend-queue-btn" data-friend-goto="4" role="tab" aria-selected="false">
+                <span class="fq-index">05</span>
+                <span class="fq-name" data-caption-slot="modern-4">Shresta</span>
+                <span class="fq-dur">0:07</span>
+              </button>
+              <button type="button" class="friend-queue-btn" data-friend-goto="5" role="tab" aria-selected="false">
+                <span class="fq-index">06</span>
+                <span class="fq-name" data-caption-slot="modern-5">Yasaswini</span>
+                <span class="fq-dur">0:05</span>
+              </button>
+            </div>
+
+            <div class="friends-controls-row">
+              <button type="button" class="friends-icon-btn" id="friendsPauseBtn" aria-label="Pause or resume wish clip">
+                <span id="friendsPauseIcon" aria-hidden="true">❚❚</span>
+              </button>
+              <button type="button" class="friends-icon-btn friends-sound-btn" id="friendsSoundBtn" aria-label="Mute or unmute birthday wishes" aria-pressed="true">
+                <svg class="speaker-svg speaker-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>
+                <svg class="speaker-svg speaker-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <line x1="23" y1="9" x2="17" y2="15"></line>
+                  <line x1="17" y1="9" x2="23" y2="15"></line>
+                </svg>
+              </button>
+            </div>
           </div>
+
         </div>
       </div>
+
+      <a href="#slideGolden" class="scroll-cue friends-scroll-cue" aria-label="Continue to Golden Reel">
+        <span class="scroll-cue-text">Golden Reel</span>
+        <span class="scroll-cue-arrow">↓</span>
+      </a>
     </section>
 
-    <!-- SLIDE 5: GOLDEN REEL (Cinema Filmstrip Highlights) -->
-    <section class="scroll-slide slide-golden" id="slideGolden" aria-label="Golden Reel memory highlights">
-      <div class="slide-inner mode-stage-shell">
-        <div class="mode-toolbar reveal-fade">
-          <div class="mode-toolbar-copy">
-            <h2 class="mode-stage-heading">Scenes We Never Want to Forget</h2>
+    </div><!-- /.story-universe-stage -->
+
+    <!-- SLIDE 5: GOLDEN REEL (Panoramic 3D Amphitheater Triptych) -->
+    <section class="scroll-slide slide-golden" id="slideGolden" data-active-scene="0" aria-label="Golden Reel panoramic cinema stage">
+      <canvas class="golden-three-canvas" id="goldenThreeCanvas" aria-hidden="true"></canvas>
+      <div class="golden-projector-beam" aria-hidden="true"></div>
+      <div class="golden-horizon-glow" aria-hidden="true"></div>
+
+      <div class="slide-inner golden-theater-shell">
+
+        <!-- Top Cinema Billing Bar + Compact Soundtrack Pill -->
+        <header class="golden-top-bar reveal-fade">
+          <div class="golden-billing-head">
+            <p class="golden-eyebrow">Private Screening · Thanuu &amp; Nenuu</p>
+            <h2 class="golden-heading">Scenes We Never <em>Want to Forget</em></h2>
           </div>
-          <div class="mode-toolbar-actions">
-            <button type="button" class="secondary-btn compact-btn golden-music-btn" id="goldenMusicBtn" aria-pressed="false">
-              <span aria-hidden="true">🎵</span>
-              <span id="goldenMusicLabel">Scene 1 Music</span>
+
+          <div class="golden-soundtrack-deck" id="goldenSoundtrackDeck">
+            <div class="golden-vinyl" id="goldenVinyl" aria-hidden="true">
+              <span class="golden-vinyl-grooves"></span>
+              <span class="golden-vinyl-label">T·N</span>
+            </div>
+
+            <div class="golden-track-info">
+              <div class="golden-track-row">
+                <strong class="golden-track-title" id="goldenTrackTitle">Emanavo Instrumental</strong>
+                <span class="golden-eq-bars" id="goldenEqBars" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </span>
+              </div>
+              <span class="golden-track-sub" id="goldenTrackSub">Scene 01 Score · Loops with Reel</span>
+            </div>
+
+            <button
+              type="button"
+              class="golden-music-btn"
+              id="goldenMusicBtn"
+              aria-pressed="false"
+              aria-label="Play or pause Golden Theme soundtrack"
+            >
+              <svg class="golden-music-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+              <span id="goldenMusicLabel">Play Score</span>
             </button>
           </div>
+        </header>
+
+        <!-- Centerpiece: 3-Screen Orbiting 3D Triptych Stage (Uncropped 9:16 Screens) -->
+        <div class="golden-triptych-stage reveal-fade" id="goldenScreenAperture" aria-label="Three-scene panoramic cinema carousel">
+          <div class="golden-stage-floor" aria-hidden="true"></div>
+
+          <figure
+            class="golden-reel-frame is-active"
+            data-photo-slot="golden-0"
+            data-golden-frame="0"
+            data-stage-pos="center"
+          >
+            <div class="golden-screen-bezel">
+              <div class="photo-frame golden-video-frame" data-slot-preview="golden-0"></div>
+            </div>
+            <figcaption class="golden-wing-tag">01 · Courtyard</figcaption>
+          </figure>
+
+          <figure
+            class="golden-reel-frame"
+            data-photo-slot="golden-1"
+            data-golden-frame="1"
+            data-stage-pos="right"
+          >
+            <div class="golden-screen-bezel">
+              <div class="photo-frame golden-video-frame" data-slot-preview="golden-1"></div>
+            </div>
+            <figcaption class="golden-wing-tag">02 · Nuvvunte Chaley</figcaption>
+          </figure>
+
+          <figure
+            class="golden-reel-frame"
+            data-photo-slot="golden-2"
+            data-golden-frame="2"
+            data-stage-pos="left"
+          >
+            <div class="golden-screen-bezel">
+              <div class="photo-frame golden-video-frame" data-slot-preview="golden-2"></div>
+            </div>
+            <figcaption class="golden-wing-tag">03 · Thanuu Nenuu</figcaption>
+          </figure>
         </div>
 
-        <div class="filmstrip-shell">
-          <div class="film-sprockets" aria-hidden="true"></div>
-
-          <div class="filmstrip-frames">
-            <figure class="film-frame reveal-left" data-parallax-side="left" data-photo-slot="golden-0">
-              <span class="film-code">SCENE 01</span>
-              <div class="photo-frame film-photo-frame" data-slot-preview="golden-0"></div>
-              <figcaption class="film-caption" data-caption-slot="golden-0">The day everything felt effortless</figcaption>
-              <p class="film-note" data-wish-slot="golden-0">“Some moments shine brighter every time we look back.”</p>
-            </figure>
-
-            <figure class="film-frame reveal-fade" data-photo-slot="golden-1">
-              <span class="film-code">SCENE 02</span>
-              <div class="photo-frame film-photo-frame" data-slot-preview="golden-1"></div>
-              <figcaption class="film-caption" data-caption-slot="golden-1">Unstoppable laughter &amp; sunshine</figcaption>
-              <p class="film-note" data-wish-slot="golden-1">“Here is to a hundred more frames just like this one.”</p>
-            </figure>
-
-            <figure class="film-frame reveal-right" data-parallax-side="right" data-photo-slot="golden-2">
-              <span class="film-code">SCENE 03</span>
-              <div class="photo-frame film-photo-frame" data-slot-preview="golden-2"></div>
-              <figcaption class="film-caption" data-caption-slot="golden-2">Pure golden-hour magic</figcaption>
-              <p class="film-note" data-wish-slot="golden-2">“Every frame with you belongs in a favorite movie.”</p>
-            </figure>
+        <!-- Centered Cinema Subtitle & Poetry Block (Outside Video Surfaces) -->
+        <div class="golden-subtitle-stage reveal-fade">
+          <div class="golden-slate-meta">
+            <span class="golden-slate-badge" id="goldenSlateBadge">SCENE 01 / 03</span>
+            <span class="golden-slate-sep" aria-hidden="true">·</span>
+            <span class="golden-slate-mood" id="goldenSlateMood">Amrita Sai Courtyard · Archival Monochrome</span>
+            <span class="golden-slate-sep" aria-hidden="true">·</span>
+            <span class="golden-play-pill is-paused" id="goldenPlayStatusPill">
+              <span class="golden-play-dot" aria-hidden="true"></span>
+              <span id="goldenPlayStatusText">Paused</span>
+            </span>
           </div>
 
-          <div class="film-sprockets" aria-hidden="true"></div>
-        </div>
+          <div class="golden-slate-viewport" aria-live="polite">
+            <article class="golden-slate-slide is-active" data-golden-slate="0">
+              <h3 class="golden-slate-caption" data-caption-slot="golden-0">The day everything felt effortless</h3>
+              <blockquote class="golden-slate-wish" data-wish-slot="golden-0">“Some moments shine brighter every time we look back.”</blockquote>
+            </article>
 
-        <div class="slide-center-cta reveal-fade">
-          <a href="#slideStorybook" class="primary-btn scroll-cta-link">
-            <span>Final Slide: Storybook ↓</span>
-          </a>
+            <article class="golden-slate-slide" data-golden-slate="1" aria-hidden="true">
+              <h3 class="golden-slate-caption" data-caption-slot="golden-1">Unstoppable laughter &amp; sunshine</h3>
+              <blockquote class="golden-slate-wish" data-wish-slot="golden-1">“Here is to a hundred more frames just like this one.”</blockquote>
+            </article>
+
+            <article class="golden-slate-slide" data-golden-slate="2" aria-hidden="true">
+              <h3 class="golden-slate-caption" data-caption-slot="golden-2">Pure golden-hour magic</h3>
+              <blockquote class="golden-slate-wish" data-wish-slot="golden-2">“Every frame with you belongs in a favorite movie.”</blockquote>
+            </article>
+          </div>
         </div>
       </div>
 
-      <audio id="goldenSlideAudio" src="media/golden-theme.m4a" loop preload="auto"></audio>
+      <a href="#slideStorybook" class="scroll-cue golden-scroll-cue" aria-label="Continue to Storybook">
+        <span class="scroll-cue-text">Storybook</span>
+        <span class="scroll-cue-arrow">↓</span>
+      </a>
+
+      <audio id="goldenSlideAudio" src="media/music/emanavo-instrumental.mp3" loop preload="auto"></audio>
     </section>
 
-    <!-- SLIDE 6 (LAST SLIDE): BIRTHDAY GIRL FLIPBOOK (Multi-Page Photo & Memory Book) -->
-    <section class="scroll-slide slide-storybook" id="slideStorybook" aria-label="Birthday Girl photo book finale">
-      <div class="slide-inner mode-stage-shell">
-        <div class="storybook-spread reveal-fade" id="storybookBook">
-          <div class="book-flip-leaf" id="bookFlipLeaf" aria-hidden="true"></div>
-
-          <!-- Spread 1: Pages 01-02 Full Cover Pages (storybook-0..1) -->
-          <div class="book-spread-view is-active" data-book-spread="0">
-            <article class="book-page book-page-left book-page-cover-only">
-              <figure class="book-cover-card" data-photo-slot="storybook-0">
-                <div class="photo-frame book-cover-frame" data-slot-preview="storybook-0"></div>
-                <span class="book-cover-page-badge" aria-hidden="true">Page 01</span>
-              </figure>
-            </article>
-
-            <div class="book-spine" aria-hidden="true">
-              <div class="spine-stitch"></div>
-              <span class="spine-ribbon">✦</span>
-              <div class="spine-stitch"></div>
-            </div>
-
-            <article class="book-page book-page-right book-page-cover-only">
-              <figure class="book-cover-card" data-photo-slot="storybook-1">
-                <div class="photo-frame book-cover-frame" data-slot-preview="storybook-1"></div>
-                <span class="book-cover-page-badge" aria-hidden="true">Page 02</span>
-              </figure>
-            </article>
-          </div>
-
-          <!-- Spread 2: Pages 03-04 (storybook-2..9) -->
-          <div class="book-spread-view" data-book-spread="1" hidden>
-            <article class="book-page book-page-left">
-              <div class="book-page-top book-page-top-only">
-                <span class="book-page-num">Page 03</span>
-              </div>
-              <div class="book-photo-grid">
-                <figure class="book-photo-card" data-photo-slot="storybook-2">
-                  <div class="photo-frame book-mini-frame" data-slot-preview="storybook-2"></div>
-                </figure>
-                <figure class="book-photo-card" data-photo-slot="storybook-3">
-                  <div class="photo-frame book-mini-frame" data-slot-preview="storybook-3"></div>
-                </figure>
-                <figure class="book-photo-card" data-photo-slot="storybook-4">
-                  <div class="photo-frame book-mini-frame" data-slot-preview="storybook-4"></div>
-                </figure>
-                <figure class="book-photo-card" data-photo-slot="storybook-5">
-                  <div class="photo-frame book-mini-frame" data-slot-preview="storybook-5"></div>
-                </figure>
-              </div>
-              <div class="book-page-footer" aria-hidden="true"><span>— 03 —</span></div>
-            </article>
-
-            <div class="book-spine" aria-hidden="true">
-              <div class="spine-stitch"></div>
-              <span class="spine-ribbon">✦</span>
-              <div class="spine-stitch"></div>
-            </div>
-
-            <article class="book-page book-page-right">
-              <div class="book-page-top book-page-top-only">
-                <span class="book-page-num">Page 04</span>
-              </div>
-              <div class="book-photo-grid">
-                <figure class="book-photo-card" data-photo-slot="storybook-6">
-                  <div class="photo-frame book-mini-frame" data-slot-preview="storybook-6"></div>
-                </figure>
-                <figure class="book-photo-card" data-photo-slot="storybook-7">
-                  <div class="photo-frame book-mini-frame" data-slot-preview="storybook-7"></div>
-                </figure>
-                <figure class="book-photo-card" data-photo-slot="storybook-8">
-                  <div class="photo-frame book-mini-frame" data-slot-preview="storybook-8"></div>
-                </figure>
-                <figure class="book-photo-card" data-photo-slot="storybook-9">
-                  <div class="photo-frame book-mini-frame" data-slot-preview="storybook-9"></div>
-                </figure>
-              </div>
-              <div class="book-page-footer" aria-hidden="true"><span>— 04 —</span></div>
-            </article>
-          </div>
-
-          <!-- Spread 3: Pages 05-06 (storybook-10..17) -->
-          <div class="book-spread-view" data-book-spread="2" hidden>
-            <article class="book-page book-page-left">
-              <div class="book-page-top book-page-top-only">
-                <span class="book-page-num">Page 05</span>
-              </div>
-              <div class="book-photo-grid">
-                <figure class="book-photo-card" data-photo-slot="storybook-10">
-                  <div class="photo-frame book-mini-frame" data-slot-preview="storybook-10"></div>
-                </figure>
-                <figure class="book-photo-card" data-photo-slot="storybook-11">
-                  <div class="photo-frame book-mini-frame" data-slot-preview="storybook-11"></div>
-                </figure>
-                <figure class="book-photo-card" data-photo-slot="storybook-12">
-                  <div class="photo-frame book-mini-frame" data-slot-preview="storybook-12"></div>
-                </figure>
-                <figure class="book-photo-card" data-photo-slot="storybook-13">
-                  <div class="photo-frame book-mini-frame" data-slot-preview="storybook-13"></div>
-                </figure>
-              </div>
-              <div class="book-page-footer" aria-hidden="true"><span>— 05 —</span></div>
-            </article>
-
-            <div class="book-spine" aria-hidden="true">
-              <div class="spine-stitch"></div>
-              <span class="spine-ribbon">✦</span>
-              <div class="spine-stitch"></div>
-            </div>
-
-            <article class="book-page book-page-right">
-              <div class="book-page-top book-page-top-only">
-                <span class="book-page-num">Page 06</span>
-              </div>
-              <div class="book-photo-grid">
-                <figure class="book-photo-card" data-photo-slot="storybook-14">
-                  <div class="photo-frame book-mini-frame" data-slot-preview="storybook-14"></div>
-                </figure>
-                <figure class="book-photo-card" data-photo-slot="storybook-15">
-                  <div class="photo-frame book-mini-frame" data-slot-preview="storybook-15"></div>
-                </figure>
-                <figure class="book-photo-card" data-photo-slot="storybook-16">
-                  <div class="photo-frame book-mini-frame" data-slot-preview="storybook-16"></div>
-                </figure>
-                <figure class="book-photo-card" data-photo-slot="storybook-17">
-                  <div class="photo-frame book-mini-frame" data-slot-preview="storybook-17"></div>
-                </figure>
-              </div>
-              <div class="book-page-footer" aria-hidden="true"><span>— 06 —</span></div>
-            </article>
-          </div>
+    <!-- SLIDE 6: BIRTHDAY GIRL FOLIO (Midnight Heirloom Storybook) -->
+    <section class="scroll-slide slide-storybook" id="slideStorybook" aria-label="Birthday Girl keepsake book">
+      <div class="storybook-ambient" aria-hidden="true">
+        <div class="storybook-aurora sb-aurora-left"></div>
+        <div class="storybook-aurora sb-aurora-right"></div>
+        <div class="storybook-celestial-rings">
+          <span class="sb-ring sb-ring-outer"></span>
+          <span class="sb-ring sb-ring-inner"></span>
         </div>
+        <div class="storybook-candle-glow"></div>
+        <div class="storybook-starfield" id="storybookStarfield"></div>
+        <div class="storybook-embers" id="storybookEmbers"></div>
+      </div>
 
-        <div class="book-flip-controls reveal-fade">
-          <button type="button" class="secondary-btn compact-btn" id="prevBookSpreadBtn" disabled>
+      <div class="slide-inner storybook-stage-shell">
+        <header class="storybook-top-bar reveal-fade">
+          <div class="storybook-header">
+            <p class="storybook-eyebrow">Final Chapter · Keepsake Volume</p>
+            <h2 class="storybook-heading">The Birthday Girl <em>Storybook</em></h2>
+          </div>
+
+          <div class="book-folio-bar">
+            <div class="book-chapter-tabs" role="tablist" aria-label="Folio chapters">
+              <button type="button" class="book-chapter-tab is-active" data-goto-spread="0" role="tab" aria-selected="true">
+                <span class="book-tab-roman" aria-hidden="true">I</span>
+                <span class="book-tab-title">Portraits</span>
+              </button>
+              <button type="button" class="book-chapter-tab" data-goto-spread="1" role="tab" aria-selected="false">
+                <span class="book-tab-roman" aria-hidden="true">II</span>
+                <span class="book-tab-title">Candid Reels</span>
+              </button>
+              <button type="button" class="book-chapter-tab" data-goto-spread="2" role="tab" aria-selected="false">
+                <span class="book-tab-roman" aria-hidden="true">III</span>
+                <span class="book-tab-title">Moments</span>
+              </button>
+            </div>
+
+            <button type="button" class="book-motion-toggle" id="bookMotionToggleBtn" aria-pressed="false" hidden>
+              <span class="book-motion-icon" id="bookMotionIcon" aria-hidden="true">❚❚</span>
+              <span id="bookMotionLabel">Pause</span>
+            </button>
+
+            <span class="book-page-indicator" id="bookPageIndicator">01–02 / 06</span>
+          </div>
+        </header>
+
+        <div class="storybook-volume-stage reveal-fade">
+          <button type="button" class="book-side-arrow book-side-prev" id="prevBookSpreadBtn" disabled aria-label="Previous folio pages">
             <span aria-hidden="true">←</span>
-            <span>Previous Page</span>
           </button>
 
-          <div class="book-page-status">
-            <span class="book-page-indicator" id="bookPageIndicator">Pages 01–02 of 06</span>
-            <div class="book-spread-dots" role="tablist" aria-label="Turn book pages">
-              <button type="button" class="book-dot is-active" data-goto-spread="0" role="tab" aria-selected="true" aria-label="Pages 01 and 02"></button>
-              <button type="button" class="book-dot" data-goto-spread="1" role="tab" aria-selected="false" aria-label="Pages 03 and 04"></button>
-              <button type="button" class="book-dot" data-goto-spread="2" role="tab" aria-selected="false" aria-label="Pages 05 and 06"></button>
+          <div class="storybook-volume-wrap">
+            <div class="storybook-spread" id="storybookBook">
+              <div class="book-flip-leaf" id="bookFlipLeaf" aria-hidden="true"></div>
+
+              <!-- Spread 0: Pages 01-02 Birthday Portrait Covers (storybook-0..1) -->
+              <div class="book-spread-view is-active" data-book-spread="0">
+                <article class="book-page book-page-left book-page-cover-folio">
+                  <div class="book-page-top">
+                    <span class="book-chapter-tag">Folio I · Frontispiece</span>
+                    <span class="book-page-num">Page 01</span>
+                  </div>
+
+                  <figure class="book-cover-card book-cover-card-portrait" data-photo-slot="storybook-0">
+                    <div class="book-cover-mat">
+                      <div class="photo-frame book-cover-frame book-cover-frame-tall" data-slot-preview="storybook-0"></div>
+                    </div>
+                    <figcaption class="book-cover-plaque">
+                      <span class="book-plaque-index">Plate 01</span>
+                      <span class="book-plaque-title" id="storybookCoverCaption0">Golden Light Portrait</span>
+                      <span class="book-plaque-cue" aria-hidden="true">Open</span>
+                    </figcaption>
+                    <button type="button" class="book-plate-trigger" data-book-lightbox="0" aria-label="Open Plate 01 portrait in keepsake viewer"></button>
+                  </figure>
+                </article>
+
+                <div class="book-spine" aria-hidden="true">
+                  <div class="spine-stitch"></div>
+                  <span class="spine-ribbon">✦</span>
+                  <div class="spine-stitch"></div>
+                </div>
+
+                <article class="book-page book-page-right book-page-cover-folio">
+                  <div class="book-page-top">
+                    <span class="book-page-num">Page 02</span>
+                    <span class="book-chapter-tag">Birthday Spotlight</span>
+                  </div>
+
+                  <figure class="book-cover-card book-cover-card-square" data-photo-slot="storybook-1">
+                    <div class="book-cover-mat book-cover-mat-contained">
+                      <div class="photo-frame book-cover-frame book-cover-frame-square" data-slot-preview="storybook-1"></div>
+                    </div>
+                    <figcaption class="book-cover-plaque">
+                      <span class="book-plaque-index">Plate 02</span>
+                      <span class="book-plaque-title" id="storybookCoverCaption1">Under the Birthday Lights</span>
+                      <span class="book-plaque-cue" aria-hidden="true">Open</span>
+                    </figcaption>
+                    <button type="button" class="book-plate-trigger" data-book-lightbox="1" aria-label="Open Plate 02 birthday portrait in keepsake viewer"></button>
+                  </figure>
+                </article>
+              </div>
+
+              <!-- Spread 1: Pages 03-04 Candid Reels (storybook-2..9) -->
+              <div class="book-spread-view" data-book-spread="1" hidden>
+                <article class="book-page book-page-left book-page-reels">
+                  <div class="book-page-top">
+                    <span class="book-chapter-tag">Folio II · Candid Reels</span>
+                    <span class="book-page-num">Page 03</span>
+                  </div>
+
+                  <div class="book-photo-grid book-reels-grid">
+                    <figure class="book-photo-card book-reel-plate" data-photo-slot="storybook-2">
+                      <div class="photo-frame book-mini-frame" data-slot-preview="storybook-2"></div>
+                      <figcaption class="book-plate-meta">
+                        <span class="book-plate-stamp">Reel 01 · 4s</span>
+                        <span class="book-plate-action" aria-hidden="true">Watch</span>
+                      </figcaption>
+                      <button type="button" class="book-plate-trigger" data-book-lightbox="2" aria-label="Open Candid Reel 01 in keepsake viewer"></button>
+                    </figure>
+
+                    <figure class="book-photo-card book-reel-plate" data-photo-slot="storybook-3">
+                      <div class="photo-frame book-mini-frame" data-slot-preview="storybook-3"></div>
+                      <figcaption class="book-plate-meta">
+                        <span class="book-plate-stamp">Reel 02 · 3s</span>
+                        <span class="book-plate-action" aria-hidden="true">Watch</span>
+                      </figcaption>
+                      <button type="button" class="book-plate-trigger" data-book-lightbox="3" aria-label="Open Candid Reel 02 in keepsake viewer"></button>
+                    </figure>
+
+                    <figure class="book-photo-card book-reel-plate" data-photo-slot="storybook-4">
+                      <div class="photo-frame book-mini-frame" data-slot-preview="storybook-4"></div>
+                      <figcaption class="book-plate-meta">
+                        <span class="book-plate-stamp">Reel 03 · 4s</span>
+                        <span class="book-plate-action" aria-hidden="true">Watch</span>
+                      </figcaption>
+                      <button type="button" class="book-plate-trigger" data-book-lightbox="4" aria-label="Open Candid Reel 03 in keepsake viewer"></button>
+                    </figure>
+
+                    <figure class="book-photo-card book-reel-plate" data-photo-slot="storybook-5">
+                      <div class="photo-frame book-mini-frame" data-slot-preview="storybook-5"></div>
+                      <figcaption class="book-plate-meta">
+                        <span class="book-plate-stamp">Reel 04 · 2s</span>
+                        <span class="book-plate-action" aria-hidden="true">Watch</span>
+                      </figcaption>
+                      <button type="button" class="book-plate-trigger" data-book-lightbox="5" aria-label="Open Candid Reel 04 in keepsake viewer"></button>
+                    </figure>
+                  </div>
+                </article>
+
+                <div class="book-spine" aria-hidden="true">
+                  <div class="spine-stitch"></div>
+                  <span class="spine-ribbon">✦</span>
+                  <div class="spine-stitch"></div>
+                </div>
+
+                <article class="book-page book-page-right book-page-reels">
+                  <div class="book-page-top">
+                    <span class="book-page-num">Page 04</span>
+                    <span class="book-chapter-tag">Unfiltered Moments</span>
+                  </div>
+
+                  <div class="book-photo-grid book-reels-grid">
+                    <figure class="book-photo-card book-reel-plate" data-photo-slot="storybook-6">
+                      <div class="photo-frame book-mini-frame" data-slot-preview="storybook-6"></div>
+                      <figcaption class="book-plate-meta">
+                        <span class="book-plate-stamp">Reel 05 · 11s</span>
+                        <span class="book-plate-action" aria-hidden="true">Watch</span>
+                      </figcaption>
+                      <button type="button" class="book-plate-trigger" data-book-lightbox="6" aria-label="Open Candid Reel 05 in keepsake viewer"></button>
+                    </figure>
+
+                    <figure class="book-photo-card book-reel-plate" data-photo-slot="storybook-7">
+                      <div class="photo-frame book-mini-frame" data-slot-preview="storybook-7"></div>
+                      <figcaption class="book-plate-meta">
+                        <span class="book-plate-stamp">Reel 06 · 4s</span>
+                        <span class="book-plate-action" aria-hidden="true">Watch</span>
+                      </figcaption>
+                      <button type="button" class="book-plate-trigger" data-book-lightbox="7" aria-label="Open Candid Reel 06 in keepsake viewer"></button>
+                    </figure>
+
+                    <figure class="book-photo-card book-reel-plate" data-photo-slot="storybook-8">
+                      <div class="photo-frame book-mini-frame" data-slot-preview="storybook-8"></div>
+                      <figcaption class="book-plate-meta">
+                        <span class="book-plate-stamp">Reel 07 · 5s</span>
+                        <span class="book-plate-action" aria-hidden="true">Watch</span>
+                      </figcaption>
+                      <button type="button" class="book-plate-trigger" data-book-lightbox="8" aria-label="Open Candid Reel 07 in keepsake viewer"></button>
+                    </figure>
+
+                    <figure class="book-photo-card book-reel-plate" data-photo-slot="storybook-9">
+                      <div class="photo-frame book-mini-frame" data-slot-preview="storybook-9"></div>
+                      <figcaption class="book-plate-meta">
+                        <span class="book-plate-stamp">Reel 08 · 6s</span>
+                        <span class="book-plate-action" aria-hidden="true">Watch</span>
+                      </figcaption>
+                      <button type="button" class="book-plate-trigger" data-book-lightbox="9" aria-label="Open Candid Reel 08 in keepsake viewer"></button>
+                    </figure>
+                  </div>
+                </article>
+              </div>
+
+              <!-- Spread 2: Pages 05-06 Cherished Frames (storybook-10..17) -->
+              <div class="book-spread-view" data-book-spread="2" hidden>
+                <article class="book-page book-page-left book-page-collage book-page-collage-left">
+                  <div class="book-page-top">
+                    <span class="book-chapter-tag">Folio III · Cherished Frames</span>
+                    <span class="book-page-num">Page 05</span>
+                  </div>
+
+                  <div class="book-photo-grid book-collage-grid book-collage-grid-left">
+                    <figure class="book-photo-card book-album-plate" data-photo-slot="storybook-10">
+                      <div class="photo-frame book-mini-frame" data-slot-preview="storybook-10"></div>
+                      <figcaption class="book-plate-meta">
+                        <span class="book-plate-stamp">Frame 11</span>
+                        <span class="book-plate-action" aria-hidden="true">View</span>
+                      </figcaption>
+                      <button type="button" class="book-plate-trigger" data-book-lightbox="10" aria-label="Open Frame 11 in keepsake viewer"></button>
+                    </figure>
+
+                    <figure class="book-photo-card book-album-plate is-staggered" data-photo-slot="storybook-11">
+                      <div class="photo-frame book-mini-frame" data-slot-preview="storybook-11"></div>
+                      <figcaption class="book-plate-meta">
+                        <span class="book-plate-stamp">Frame 12</span>
+                        <span class="book-plate-action" aria-hidden="true">View</span>
+                      </figcaption>
+                      <button type="button" class="book-plate-trigger" data-book-lightbox="11" aria-label="Open Frame 12 in keepsake viewer"></button>
+                    </figure>
+
+                    <figure class="book-photo-card book-album-plate" data-photo-slot="storybook-12">
+                      <div class="photo-frame book-mini-frame" data-slot-preview="storybook-12"></div>
+                      <figcaption class="book-plate-meta">
+                        <span class="book-plate-stamp">Frame 13</span>
+                        <span class="book-plate-action" aria-hidden="true">View</span>
+                      </figcaption>
+                      <button type="button" class="book-plate-trigger" data-book-lightbox="12" aria-label="Open Frame 13 in keepsake viewer"></button>
+                    </figure>
+
+                    <figure class="book-photo-card book-album-plate is-staggered" data-photo-slot="storybook-13">
+                      <div class="photo-frame book-mini-frame" data-slot-preview="storybook-13"></div>
+                      <figcaption class="book-plate-meta">
+                        <span class="book-plate-stamp">Reel 09 · 5s</span>
+                        <span class="book-plate-action" aria-hidden="true">Watch</span>
+                      </figcaption>
+                      <button type="button" class="book-plate-trigger" data-book-lightbox="13" aria-label="Open Reel 09 in keepsake viewer"></button>
+                    </figure>
+                  </div>
+                </article>
+
+                <div class="book-spine" aria-hidden="true">
+                  <div class="spine-stitch"></div>
+                  <span class="spine-ribbon">✦</span>
+                  <div class="spine-stitch"></div>
+                </div>
+
+                <article class="book-page book-page-right book-page-collage book-page-collage-right">
+                  <div class="book-page-top">
+                    <span class="book-page-num">Page 06</span>
+                    <span class="book-chapter-tag">Forever &amp; Always</span>
+                  </div>
+
+                  <div class="book-photo-grid book-collage-grid book-collage-grid-right">
+                    <figure class="book-photo-card book-album-plate is-staggered" data-photo-slot="storybook-14">
+                      <div class="photo-frame book-mini-frame" data-slot-preview="storybook-14"></div>
+                      <figcaption class="book-plate-meta">
+                        <span class="book-plate-stamp">Frame 15</span>
+                        <span class="book-plate-action" aria-hidden="true">View</span>
+                      </figcaption>
+                      <button type="button" class="book-plate-trigger" data-book-lightbox="14" aria-label="Open Frame 15 in keepsake viewer"></button>
+                    </figure>
+
+                    <figure class="book-photo-card book-album-plate" data-photo-slot="storybook-15">
+                      <div class="photo-frame book-mini-frame" data-slot-preview="storybook-15"></div>
+                      <figcaption class="book-plate-meta">
+                        <span class="book-plate-stamp">Reel 10 · 4s</span>
+                        <span class="book-plate-action" aria-hidden="true">Watch</span>
+                      </figcaption>
+                      <button type="button" class="book-plate-trigger" data-book-lightbox="15" aria-label="Open Reel 10 in keepsake viewer"></button>
+                    </figure>
+
+                    <figure class="book-photo-card book-album-plate is-staggered" data-photo-slot="storybook-16">
+                      <div class="photo-frame book-mini-frame" data-slot-preview="storybook-16"></div>
+                      <figcaption class="book-plate-meta">
+                        <span class="book-plate-stamp">Reel 11 · 8s</span>
+                        <span class="book-plate-action" aria-hidden="true">Watch</span>
+                      </figcaption>
+                      <button type="button" class="book-plate-trigger" data-book-lightbox="16" aria-label="Open Reel 11 in keepsake viewer"></button>
+                    </figure>
+
+                    <figure class="book-photo-card book-album-plate" data-photo-slot="storybook-17">
+                      <div class="photo-frame book-mini-frame" data-slot-preview="storybook-17"></div>
+                      <figcaption class="book-plate-meta">
+                        <span class="book-plate-stamp">Frame 18</span>
+                        <span class="book-plate-action" aria-hidden="true">View</span>
+                      </figcaption>
+                      <button type="button" class="book-plate-trigger" data-book-lightbox="17" aria-label="Open Frame 18 in keepsake viewer"></button>
+                    </figure>
+                  </div>
+                </article>
+              </div>
             </div>
           </div>
 
-          <button type="button" class="primary-btn compact-btn" id="nextBookSpreadBtn">
-            <span>Turn Page</span>
+          <button type="button" class="book-side-arrow book-side-next" id="nextBookSpreadBtn" aria-label="Next folio pages">
             <span aria-hidden="true">→</span>
           </button>
         </div>
+      </div>
+    </section>
 
-        <div class="book-cta-row bento-actions reveal-fade">
-          <button type="button" class="primary-btn" id="celebrateConfettiBtn">
-            <span aria-hidden="true">🎉</span>
-            <span>Celebrate Birthday</span>
-          </button>
-          <a href="#slideWelcome" class="secondary-btn scroll-cta-link">
-            <span>Back to Top ↑</span>
-          </a>
+    <!-- SLIDE 7 (GRAND FINALE): PITCH-BLACK ABSORPTION -> FULL FLORAL & FIREWORK BLAST (ZERO BUTTONS) -->
+    <section class="scroll-slide slide-finale" id="slideBlastFinale" aria-label="Grand Birthday Blast Finale">
+      <div class="storybook-memory-backdrop" id="storybookMemoryBackdrop" aria-hidden="true" hidden>
+        <div class="sb-mem-row sb-mem-row-top">
+          <div class="sb-mem-track sb-mem-track-left" id="sbMemTrackTop"></div>
         </div>
+        <div class="sb-mem-row sb-mem-row-bottom">
+          <div class="sb-mem-track sb-mem-track-right" id="sbMemTrackBottom"></div>
+        </div>
+      </div>
+
+      <canvas class="storybook-three-canvas" id="storybookThreeCanvas" aria-hidden="true"></canvas>
+
+      <div class="storybook-ambient" aria-hidden="true">
+        <div class="storybook-candle-glow"></div>
+        <div class="storybook-starfield" id="finaleStarfield"></div>
+      </div>
+
+      <div class="storybook-finale-banner" id="storybookFinaleBanner" hidden>
+        <p class="finale-banner-kicker">Always Celebrating You</p>
+        <p class="finale-hero-phrase" id="finaleHeroPhrase">
+          <span class="finale-hw-row" id="finaleHwRow">
+            <span class="fin-hw-word">HAPPY</span>
+            <span class="fin-hw-word fin-hw-word-2">BIRTHDAY</span>
+          </span>
+          <span class="finale-hero-name" id="finaleHeroName">NISHALLUUUU</span>
+        </p>
+        <p class="finale-banner-sub">May every year ahead shine brighter than all the memories kept here.</p>
       </div>
     </section>
 
   </main>
 
+  <!-- Soft Deep-Black Fade -> Rocket in Darkness -> Blast Illuminates Slide 7 -->
+  <div class="finale-blackout-curtain" id="finaleBlackoutCurtain" hidden aria-hidden="true">
+    <canvas class="blackout-rocket-canvas" id="blackoutRocketCanvas"></canvas>
+  </div>
+
+  <!-- Heirloom Family Lightbox -->
+  <div class="family-lightbox" id="familyLightbox" hidden role="dialog" aria-modal="true" aria-label="Family memory viewer">
+    <div class="family-lightbox-backdrop" id="familyLightboxBackdrop"></div>
+    <div class="family-lightbox-dialog">
+      <button type="button" class="family-lb-close" id="familyLbClose" aria-label="Close photo">✕</button>
+      <button type="button" class="family-lb-nav family-lb-prev" id="familyLbPrev" aria-label="Previous family photo">←</button>
+      <figure class="family-lb-figure">
+        <img id="familyLbImg" src="" alt="" />
+        <figcaption class="family-lb-caption" id="familyLbCaption"></figcaption>
+      </figure>
+      <button type="button" class="family-lb-nav family-lb-next" id="familyLbNext" aria-label="Next family photo">→</button>
+    </div>
+  </div>
+
+  <!-- Slide 6 Keepsake Theater Lightbox (18-Slot Photo & Video Inspector with 90-deg Rotation) -->
+  <div class="storybook-lightbox" id="storybookLightbox" hidden role="dialog" aria-modal="true" aria-labelledby="storybookLbTitle">
+    <div class="storybook-lb-backdrop" id="storybookLightboxBackdrop"></div>
+
+    <div class="storybook-lb-dialog">
+      <div class="storybook-lb-topbar">
+        <div class="storybook-lb-heading">
+          <span class="storybook-lb-counter" id="storybookLbCounter">01 / 18</span>
+          <h3 class="storybook-lb-title" id="storybookLbTitle">Plate 01 · Golden Light Portrait</h3>
+        </div>
+
+        <div class="storybook-lb-tools">
+          <button type="button" class="storybook-lb-tool-btn" id="storybookLbRotateBtn" aria-label="Rotate memory 90 degrees clockwise">
+            <span aria-hidden="true">↻</span>
+            <span id="storybookLbRotateLabel">Rotate 90°</span>
+          </button>
+          <button type="button" class="storybook-lb-close" id="storybookLbClose" aria-label="Close keepsake viewer">✕</button>
+        </div>
+      </div>
+
+      <div class="storybook-lb-stage-row">
+        <button type="button" class="storybook-lb-nav storybook-lb-prev" id="storybookLbPrev" aria-label="Previous folio memory">←</button>
+
+        <figure class="storybook-lb-figure" id="storybookLbFigure">
+          <div class="storybook-lb-media-box" id="storybookLbMediaBox">
+            <img id="storybookLbImg" src="" alt="" hidden />
+            <video id="storybookLbVideo" muted playsinline loop hidden></video>
+            <div class="storybook-lb-fallback" id="storybookLbFallback" hidden>
+              <p>This memory could not be displayed right now.</p>
+            </div>
+          </div>
+          <figcaption class="storybook-lb-caption" id="storybookLbCaption"></figcaption>
+        </figure>
+
+        <button type="button" class="storybook-lb-nav storybook-lb-next" id="storybookLbNext" aria-label="Next folio memory">→</button>
+      </div>
+
+      <div class="storybook-lb-mobile-bar">
+        <button type="button" class="storybook-lb-mobile-nav" id="storybookLbMobilePrev" aria-label="Previous folio memory">
+          <span aria-hidden="true">←</span>
+          <span>Previous</span>
+        </button>
+        <span class="storybook-lb-hint">Keys: Arrows to browse, R to rotate, Esc to close</span>
+        <button type="button" class="storybook-lb-mobile-nav" id="storybookLbMobileNext" aria-label="Next folio memory">
+          <span>Next</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Website-Wide Background Music (Auto-Ducks During External Audio/Video) -->
+  <audio id="siteBgmAudio" src="media/music/dilruba-dilnasheen.wav" loop preload="auto"></audio>
+
   <script src="site-config.js"></script>
   <script src="audio.js"></script>
   <script src="effects.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="hero-floral.js"></script>
+  <script src="hero-mist-reveal.js"></script>
+  <script src="golden-cinema.js"></script>
+  <script src="storybook-finale.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -39,47 +39,6 @@
     osc.stop(now + duration + 0.03);
   }
 
-  function playNoiseBurst(duration, cutoffFreq, volume) {
-    var ctx = ensureContext();
-    if (!ctx) return;
-
-    var sampleCount = Math.floor(ctx.sampleRate * duration);
-    var buffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
-    var data = buffer.getChannelData(0);
-    for (var i = 0; i < sampleCount; i++) {
-      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (sampleCount * 0.45));
-    }
-
-    var source = ctx.createBufferSource();
-    source.buffer = buffer;
-
-    var filter = ctx.createBiquadFilter();
-    filter.type = "bandpass";
-    filter.frequency.value = cutoffFreq || 750;
-    filter.Q.value = 1.2;
-
-    var gain = ctx.createGain();
-    gain.gain.value = volume || 0.08;
-
-    source.connect(filter);
-    filter.connect(gain);
-    gain.connect(ctx.destination);
-    source.start();
-  }
-
-  function playIgnite(stepIndex) {
-    if (!soundEnabled) return;
-    var scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
-    var pitch = scale[(stepIndex || 0) % scale.length];
-    playNoiseBurst(0.09, 1400, 0.045);
-    playTone(pitch, 0, 0.35, 0.055, "triangle");
-  }
-
-  function playExtinguish() {
-    if (!soundEnabled) return;
-    playNoiseBurst(0.18, 520, 0.09);
-  }
-
   function playCelebrationMelody() {
     if (!soundEnabled) return;
     // Gentle music-box phrasing of the Happy Birthday motif + warm final chord
@@ -99,6 +58,107 @@
       playTone(notes[i].f, notes[i].t, notes[i].d, 0.065, "sine");
       playTone(notes[i].f * 2, notes[i].t, notes[i].d * 0.7, 0.018, "triangle");
     }
+    if (typeof window !== "undefined" && typeof window.dispatchEvent === "function") {
+      try {
+        window.dispatchEvent(new CustomEvent("wishwell:chime-start", { detail: { durationMs: 4100 } }));
+      } catch (err) { }
+    }
+  }
+
+  function getNoiseBuffer(ctx, durationSec) {
+    var sampleRate = ctx.sampleRate || 44100;
+    var length = Math.max(1, Math.floor(sampleRate * durationSec));
+    var buf = ctx.createBuffer(1, length, sampleRate);
+    var data = buf.getChannelData(0);
+    for (var i = 0; i < length; i++) {
+      data[i] = Math.random() * 2 - 1;
+    }
+    return buf;
+  }
+
+  function playRocketAscent() {
+    var ctx = ensureContext();
+    if (!ctx) return;
+    var now = ctx.currentTime;
+
+    var src = ctx.createBufferSource();
+    src.buffer = getNoiseBuffer(ctx, 0.65);
+
+    var filter = ctx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.Q.setValueAtTime(2.6, now);
+    filter.frequency.setValueAtTime(520, now);
+    filter.frequency.exponentialRampToValueAtTime(2400, now + 0.56);
+
+    var gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.065, now + 0.14);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+
+    src.start(now);
+    src.stop(now + 0.6);
+  }
+
+  function playFireworkBlast() {
+    var ctx = ensureContext();
+    if (!ctx) return;
+    var now = ctx.currentTime;
+
+    // 1. Deep aerial sub-boom punch
+    var subOsc = ctx.createOscillator();
+    var subGain = ctx.createGain();
+    subOsc.type = "sine";
+    subOsc.frequency.setValueAtTime(135, now);
+    subOsc.frequency.exponentialRampToValueAtTime(32, now + 0.42);
+    subGain.gain.setValueAtTime(0.001, now);
+    subGain.gain.linearRampToValueAtTime(0.42, now + 0.015);
+    subGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+    subOsc.connect(subGain);
+    subGain.connect(ctx.destination);
+    subOsc.start(now);
+    subOsc.stop(now + 0.58);
+
+    // 2. Wide sky concussion burst noise
+    var burstSrc = ctx.createBufferSource();
+    burstSrc.buffer = getNoiseBuffer(ctx, 1.15);
+    var burstFilter = ctx.createBiquadFilter();
+    burstFilter.type = "lowpass";
+    burstFilter.frequency.setValueAtTime(2400, now);
+    burstFilter.frequency.exponentialRampToValueAtTime(160, now + 0.72);
+    var burstGain = ctx.createGain();
+    burstGain.gain.setValueAtTime(0.001, now);
+    burstGain.gain.linearRampToValueAtTime(0.36, now + 0.012);
+    burstGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.88);
+    burstSrc.connect(burstFilter);
+    burstFilter.connect(burstGain);
+    burstGain.connect(ctx.destination);
+    burstSrc.start(now);
+    burstSrc.stop(now + 0.92);
+
+    // 3. Crisp shimmering golden crackle snaps
+    var crackleOffsets = [0.07, 0.14, 0.21, 0.29, 0.38, 0.49];
+    for (var c = 0; c < crackleOffsets.length; c++) {
+      var st = now + crackleOffsets[c];
+      var crSrc = ctx.createBufferSource();
+      crSrc.buffer = getNoiseBuffer(ctx, 0.045);
+      var crFilter = ctx.createBiquadFilter();
+      crFilter.type = "bandpass";
+      crFilter.frequency.setValueAtTime(3000 + c * 320, st);
+      crFilter.Q.setValueAtTime(3.2, st);
+      var crGain = ctx.createGain();
+      crGain.gain.setValueAtTime(0.001, st);
+      crGain.gain.linearRampToValueAtTime(0.095 - c * 0.011, st + 0.004);
+      crGain.gain.exponentialRampToValueAtTime(0.0001, st + 0.04);
+      crSrc.connect(crFilter);
+      crFilter.connect(crGain);
+      crGain.connect(ctx.destination);
+      crSrc.start(st);
+      crSrc.stop(st + 0.045);
+    }
   }
 
   function setSoundEnabled(enabled) {
@@ -112,95 +172,17 @@
     return soundEnabled;
   }
 
-  /* Live Microphone Blow Detector */
-  function createMicBlowDetector() {
-    var stream = null;
-    var micCtx = null;
-    var analyser = null;
-    var rafId = null;
-    var running = false;
-
-    function stop() {
-      running = false;
-      if (rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
-      }
-      if (stream) {
-        var tracks = stream.getTracks();
-        for (var i = 0; i < tracks.length; i++) {
-          tracks[i].stop();
-        }
-        stream = null;
-      }
-      if (micCtx && micCtx.state !== "closed") {
-        micCtx.close().catch(function () {});
-        micCtx = null;
-      }
-      analyser = null;
-    }
-
-    function start(onStrength, onError) {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        if (onError) onError("Microphone access is not available in this browser.");
-        return;
-      }
-
-      navigator.mediaDevices.getUserMedia({ audio: true })
-        .then(function (mediaStream) {
-          stream = mediaStream;
-          var Ctx = window.AudioContext || window.webkitAudioContext;
-          micCtx = new Ctx();
-          var source = micCtx.createMediaStreamSource(stream);
-          analyser = micCtx.createAnalyser();
-          analyser.fftSize = 256;
-          analyser.smoothingTimeConstant = 0.72;
-          source.connect(analyser);
-
-          var freqData = new Uint8Array(analyser.frequencyBinCount);
-          running = true;
-
-          function tick() {
-            if (!running || !analyser) return;
-            analyser.getByteFrequencyData(freqData);
-
-            // Air rushing across a mic concentrates energy in low-mid bins
-            var lowSum = 0;
-            var bins = Math.min(28, freqData.length);
-            for (var i = 1; i < bins; i++) {
-              lowSum += freqData[i];
-            }
-            var avg = lowSum / (bins - 1);
-            // Map ~36..125 intensity into 0..1 blow strength
-            var strength = Math.max(0, Math.min(1, (avg - 34) / 78));
-            if (onStrength) onStrength(strength);
-
-            rafId = requestAnimationFrame(tick);
-          }
-
-          tick();
-        })
-        .catch(function () {
-          stop();
-          if (onError) {
-            onError("Could not access microphone — hold the Blow button or click flames instead.");
-          }
-        });
-    }
-
-    return {
-      start: start,
-      stop: stop,
-      isRunning: function () { return running; }
-    };
+  var siteBgmInitEl = typeof document !== "undefined" ? document.getElementById("siteBgmAudio") : null;
+  if (siteBgmInitEl) {
+    siteBgmInitEl.muted = false;
+    siteBgmInitEl.volume = 0.006;
   }
 
   window.WishAudio = {
     setSoundEnabled: setSoundEnabled,
     isSoundEnabled: isSoundEnabled,
-    playIgnite: playIgnite,
-    playExtinguish: playExtinguish,
     playCelebrationMelody: playCelebrationMelody,
-    createMicBlowDetector: createMicBlowDetector
+    playRocketAscent: playRocketAscent,
+    playFireworkBlast: playFireworkBlast
   };
 })();
