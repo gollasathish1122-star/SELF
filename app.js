@@ -437,7 +437,7 @@
     vid.autoplay = false;
     vid.loop = true;
     vid.playsInline = true;
-    vid.preload = "metadata";
+    vid.preload = "none";
     vid.setAttribute("aria-label", slot.caption || "Birthday video clip");
     if (slot && slot.silent) {
       vid.volume = 0;
@@ -518,6 +518,8 @@
           var img = document.createElement("img");
           img.src = slot.image;
           img.alt = slot.caption || (parsed.mode + " photo " + (parsed.index + 1));
+          img.decoding = "async";
+          img.loading = (parsed.mode === "script" || (parsed.mode === "letters" && parsed.index < 2)) ? "eager" : "lazy";
           previews[i].appendChild(img);
         }
       } else {
@@ -570,7 +572,7 @@
     vid.defaultMuted = false;
     vid.loop = false;
     vid.playsInline = true;
-    vid.preload = "metadata";
+    vid.preload = "none";
     vid.setAttribute("aria-label", (slot.caption || "Friend") + " birthday wish video");
 
     vid.addEventListener("timeupdate", function () {
@@ -1183,6 +1185,36 @@
 
       for (var a = 0; a < allReveals.length; a++) {
         revealObserver.observe(allReveals[a]);
+      }
+
+      // Warm off-screen slide media progressively (~1.2 screens ahead) so Slide 1 hero + audio get full initial bandwidth
+      var mediaWarmObserver = new IntersectionObserver(
+        function (entries) {
+          for (var w = 0; w < entries.length; w++) {
+            if (!entries[w].isIntersecting) continue;
+            var sec = entries[w].target;
+            var videos = sec.querySelectorAll("video");
+            for (var vi = 0; vi < videos.length; vi++) {
+              if (videos[vi].preload === "none") {
+                videos[vi].preload = "metadata";
+              }
+            }
+            var imgs = sec.querySelectorAll('img[loading="lazy"]');
+            for (var ii = 0; ii < imgs.length; ii++) {
+              imgs[ii].loading = "eager";
+            }
+            if (sec.id === "slideGolden" && goldenSlideAudioEl && goldenSlideAudioEl.preload === "none") {
+              goldenSlideAudioEl.preload = "metadata";
+            }
+            mediaWarmObserver.unobserve(sec);
+          }
+        },
+        { rootMargin: "1100px 0px" }
+      );
+      var warmIds = ["slideLetters", "slideModern", "slideGolden", "slideStorybook"];
+      for (var wi = 0; wi < warmIds.length; wi++) {
+        var warmEl = document.getElementById(warmIds[wi]);
+        if (warmEl) mediaWarmObserver.observe(warmEl);
       }
 
       if (slideModernEl) {
@@ -2507,7 +2539,7 @@
     function buildSoloShowcaseLists() {
       var m = state.memories || DEFAULT_MEMORIES;
       var photos = [
-        { image: "media/hero/banner.png", mediaType: "image", rotate: 0, caption: "Golden Hour" }
+        { image: "media/hero/banner.webp", mediaType: "image", rotate: 0, caption: "Golden Hour" }
       ];
       var videos = [];
       var sections = ["script", "letters", "storybook"];

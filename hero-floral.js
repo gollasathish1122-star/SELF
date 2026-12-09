@@ -49,7 +49,7 @@
   var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
   camera.position.set(0, 0, 14);
 
-  // Golden-hour lighting matching media/hero/banner.png (warm sun upper-left, plum shadow bounce)
+  // Golden-hour lighting matching media/hero/banner.webp (warm sun upper-left, plum shadow bounce)
   var hemiLight = new THREE.HemisphereLight(0xffe7c2, 0x2b0f22, 0.95);
   scene.add(hemiLight);
 
